@@ -11,7 +11,8 @@ namespace Managers
         [SerializeField] private AudioSource backgroundChaoticMusicSource;
         [SerializeField] private AudioSource transitionAudioSource;
 
-        [SerializeField] private float delayBeforeTransition;
+        [SerializeField] private float normalFadeoutDuration;
+        [SerializeField] private float transitionDelayLength;
         private WaitForSeconds transitionDelay;
         
         private void Start()
@@ -50,12 +51,23 @@ namespace Managers
         {
             backgroundChaoticMusicSource.Pause();
             backgroundNormalMusicSource.UnPause();
+            backgroundNormalMusicSource.volume = 1;
         }
 
         private IEnumerator TransitionNormalToChaotic()
         {
+            float timer = 0;
             transitionAudioSource.Play();
-            yield return new WaitForSeconds(delayBeforeTransition);
+            float transitionDelayLength = transitionAudioSource.clip.length;
+            while (timer <= transitionDelayLength)
+            {
+                if (timer < normalFadeoutDuration)
+                {
+                    backgroundNormalMusicSource.volume = Mathf.Lerp(1, 0, timer / normalFadeoutDuration);
+                }
+                yield return null;
+                timer += Time.deltaTime;
+            }
             backgroundNormalMusicSource.Pause();
             backgroundChaoticMusicSource.UnPause();
         }
