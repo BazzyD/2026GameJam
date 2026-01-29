@@ -58,7 +58,6 @@ namespace Managers
         {
             float timer = 0;
             transitionAudioSource.Play();
-            float transitionDelayLength = transitionAudioSource.clip.length;
             while (timer <= transitionDelayLength)
             {
                 if (timer < normalFadeoutDuration)

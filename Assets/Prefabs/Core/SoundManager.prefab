@@ -45,7 +45,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 74eacfdad1da40e4893ca75bc9c7b50c, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.617
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -172,7 +172,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 86ba6cc84ba37ab4bbd7450feede287f, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3d61842d6aafa134e900cee564da0d1f, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -303,7 +303,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d23939d2b7b77344bab5ba01107055a2, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.617
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -437,4 +437,5 @@ MonoBehaviour:
   backgroundNormalMusicSource: {fileID: 878993315996678205}
   backgroundChaoticMusicSource: {fileID: 4192873308649670117}
   transitionAudioSource: {fileID: 486331207776940433}
-  delayBeforeTransition: 1.8
+  normalFadeoutDuration: 1.2
+  transitionDelayLength: 3
