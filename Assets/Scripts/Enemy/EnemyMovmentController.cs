@@ -22,6 +22,18 @@ public class EnemyMovmentController : MonoBehaviour
     [SerializeField] private float wallDetectionDistance = 0.6f;
     [SerializeField] private float floorDetectionDistance = 1.0f;
     [SerializeField] private float rayOffset = 0.5f;
+    
+    [Header("Combat Settings")]
+    [SerializeField] private float timeBetweenThrows = 3f; // How often to throw
+    private float throwTimer;
+    private bool isActionLocked; // Prevents AI from trying to throw while already throwing
+    
+    [Header("Throwing Settings")]
+    [SerializeField] private GameObject goodProjectilePrefab;
+    [SerializeField] private GameObject badProjectilePrefab;
+    [SerializeField] private Transform throwPoint;
+
+
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -42,7 +54,6 @@ public class EnemyMovmentController : MonoBehaviour
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
         rb.gravityScale = 1f; 
         
-        // Start by moving right
         direction = 1;
         stateTimer = wanderTime;
     }
@@ -56,34 +67,40 @@ public class EnemyMovmentController : MonoBehaviour
 
     private void HandleAI()
     {
-        if (currentState == EnemyState.NormalWalking || currentState == EnemyState.ChaosWalking)
-        {
-            // 1. Timer-based random direction change
-            stateTimer -= Time.deltaTime;
-            if (stateTimer <= 0)
-            {
-                ChangeDirection("Timer Passed");
-            }
 
-            // 2. Obstacle/Ledge detection
-            if (IsHittingWall())
-            {
-                ChangeDirection("hit wall");
-            }
-            else if (IsAtLedge())
-            {
-                ChangeDirection("at ledge");
-            } 
-        }
-        else if (currentState == EnemyState.Idle)
+        
+        if (currentState != EnemyState.Idle)
         {
-            direction = 0;
+            stateTimer -= Time.deltaTime;
+            if (stateTimer <= 0) ChangeDirection("Timer Passed");
+
+            if (IsHittingWall()) ChangeDirection("hit wall");
+            else if (IsAtLedge()) ChangeDirection("at ledge");
+        }
+        
+        // 2. Throwing Transition Logic
+        if (!isActionLocked && (currentState == EnemyState.NormalWalking || currentState == EnemyState.ChaosWalking))
+        {
+            throwTimer += Time.deltaTime;
+            if (throwTimer >= timeBetweenThrows)
+            {
+                // bool isChaos = GameManager.Instance.IsChaosMode;
+                bool isChaos = false;
+
+                // switch state
+                //currentState = isChaos ? EnemyState.ChaosThrowing : EnemyState.NormalThrowing;
+
+                StartCoroutine(ThrowRoutine(isChaos));
+                
+                // Reset timer
+                throwTimer = 0;
+            }
         }
     }
 
     private void ChangeDirection(string reason)
     {
-        direction *= -1; // Flip direction
+        direction = (direction == 0) ? facingDirection : direction * -1;
         Debug.Log($"Enemy turned because: {reason}");
 
         stateTimer = Random.Range(wanderTime * 0.5f, wanderTime * 1.5f); // Randomize next flip
@@ -126,6 +143,28 @@ public class EnemyMovmentController : MonoBehaviour
         else if (direction < 0) facingDirection = -1;
 
         transform.localScale = new Vector3(facingDirection, 1f, 1f);
+    }
+
+    private IEnumerator ThrowRoutine(bool isChaos)
+    {
+        isActionLocked = true; // Prevents overlapping throws
+
+        animator.SetTrigger("Throw");
+
+        yield return new WaitForSeconds(0.4f); // Wind-up
+
+        // Decide which prefab to use based on GameManager
+        GameObject prefabToSpawn = isChaos ? badProjectilePrefab : goodProjectilePrefab;
+        
+        GameObject projObj = Instantiate(prefabToSpawn, throwPoint.position, Quaternion.identity);
+        
+        // Both scripts inherit from ProjectileBase, so we can treat them as the same type here
+        ProjectileBase projScript = projObj.GetComponent<ProjectileBase>();
+        projScript.Initialize(facingDirection);
+
+        yield return new WaitForSeconds(0.4f); // Recovery
+        currentState = isChaos ? EnemyState.ChaosWalking : EnemyState.NormalWalking;
+        isActionLocked = false;
     }
 
     private void OnDrawGizmos()
