@@ -438,4 +438,4 @@ MonoBehaviour:
   backgroundChaoticMusicSource: {fileID: 4192873308649670117}
   transitionAudioSource: {fileID: 486331207776940433}
   normalFadeoutDuration: 1.2
-  transitionDelayLength: 3
+  transitionDelayLength: 3.35
