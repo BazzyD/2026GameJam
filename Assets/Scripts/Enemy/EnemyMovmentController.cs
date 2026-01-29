@@ -11,7 +11,7 @@ public enum EnemyState
 }
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class EnemyMovmentController : MonoBehaviour
+public class EnemyController : MonoBehaviour
 {
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 4f; // AI usually moves slower than players
