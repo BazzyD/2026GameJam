@@ -21,9 +21,6 @@ public class GameManager : MonoBehaviour
     [Header("Flow")]
     [SerializeField] private int startingLevelBuildIndex = 0;
 
-    [Header("Pause")]
-    [SerializeField] private bool pauseStopsTime = true;
-
     public GameState State { get; private set; } = GameState.None;
     public int CurrentLevelBuildIndex { get; private set; }
 
@@ -97,8 +94,7 @@ public class GameManager : MonoBehaviour
 
         SetState(GameState.Paused);
 
-        if (pauseStopsTime)
-            Time.timeScale = 0f;
+        Time.timeScale = 0f;
 
         if (CurrentLevelRunner != null)
             CurrentLevelRunner.OnPaused();
@@ -108,8 +104,7 @@ public class GameManager : MonoBehaviour
     {
         if (State != GameState.Paused) return;
 
-        if (pauseStopsTime)
-            Time.timeScale = 1f;
+        Time.timeScale = 1f;
 
         SetState(GameState.Playing);
 
