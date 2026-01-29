@@ -20,7 +20,8 @@ public class EnemyMovmentController : MonoBehaviour
     [Header("Detection")]
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float wallDetectionDistance = 0.6f;
-    [SerializeField] private bool avoidLedges = true;
+    [SerializeField] private float floorDetectionDistance = 1.0f;
+    [SerializeField] private float rayOffset = 0.5f;
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -61,14 +62,18 @@ public class EnemyMovmentController : MonoBehaviour
             stateTimer -= Time.deltaTime;
             if (stateTimer <= 0)
             {
-                ChangeDirection();
+                ChangeDirection("Timer Passed");
             }
 
             // 2. Obstacle/Ledge detection
-            if (IsHittingWall() || (avoidLedges && IsAtLedge()))
+            if (IsHittingWall())
             {
-                ChangeDirection();
+                ChangeDirection("hit wall");
             }
+            else if (IsAtLedge())
+            {
+                ChangeDirection("at ledge");
+            } 
         }
         else if (currentState == EnemyState.Idle)
         {
@@ -76,26 +81,29 @@ public class EnemyMovmentController : MonoBehaviour
         }
     }
 
-    private void ChangeDirection()
+    private void ChangeDirection(string reason)
     {
         direction *= -1; // Flip direction
+        Debug.Log($"Enemy turned because: {reason}");
+
         stateTimer = Random.Range(wanderTime * 0.5f, wanderTime * 1.5f); // Randomize next flip
     }
 
     private bool IsHittingWall()
     {
         // Shoot a ray forward to see if we are walking into a wall
-        Vector2 rayOrigin = transform.position;
-        RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.right * direction, wallDetectionDistance, groundLayer);
+        Vector2 rayOrigin = transform.position + new Vector3(direction * 0.2f, 0, 0);
+
+        RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.right * direction,wallDetectionDistance , groundLayer);
         
-        return hit.collider != null;
+        return hit.collider != null && hit.transform != transform;
     }
 
     private bool IsAtLedge()
     {
         // Shoot a ray down in front of the enemy to see if there is still floor
-        Vector2 rayOrigin = transform.position + new Vector3(direction * 0.5f, 0, 0);
-        RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, 1.0f, groundLayer);
+        Vector2 rayOrigin = transform.position + new Vector3(direction * rayOffset, 0, 0);
+        RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, floorDetectionDistance, groundLayer);
         
         return hit.collider == null; // No floor = ledge
     }
@@ -128,7 +136,7 @@ public class EnemyMovmentController : MonoBehaviour
 
         // Visualize the ledge sensor
         Gizmos.color = Color.blue;
-        Vector2 ledgeOrigin = transform.position + new Vector3(direction * 0.5f, 0, 0);
-        Gizmos.DrawRay(ledgeOrigin, Vector2.down * 1.0f);
+        Vector2 ledgeOrigin = transform.position + new Vector3(direction * rayOffset, 0, 0);
+        Gizmos.DrawRay(ledgeOrigin, Vector2.down * floorDetectionDistance);
     }
 }
