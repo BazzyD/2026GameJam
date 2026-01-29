@@ -74,10 +74,10 @@ public class LevelRunner : MonoBehaviour
     [SerializeField] private int applySecondChangeEveryNRounds = 2;
 
     [Header("Scene References")]
-    [SerializeField] private EnemyController librarian;
-    [SerializeField] private EnvironmentController environmentController;
-    [SerializeField] private PlayerHealth playerHealth;
-    [SerializeField] private ScoreSystem scoreSystem;
+    [SerializeField] private EnemyMovementController librarian;
+    //[SerializeField] private EnvironmentController environmentController;
+    //[SerializeField] private PlayerHealth playerHealth;
+    //[SerializeField] private ScoreSystem scoreSystem;
 
     public int CurrentRound { get; private set; } = 0;
     public LevelMode CurrentMode { get; private set; } = LevelMode.Normal;
@@ -165,6 +165,7 @@ public class LevelRunner : MonoBehaviour
     {
         for (int r = 0; r < roundsInLevel; r++)
         {
+            print("round " + (r + 1));
             CurrentRound = r;
 
             // Update difficulty ONCE at the start of the round (1–2 knobs).
@@ -228,8 +229,8 @@ public class LevelRunner : MonoBehaviour
     {
         CurrentMode = mode;
 
-        if (environmentController != null)
-            environmentController.SetChaos(mode == LevelMode.Chaos);
+        //if (environmentController != null)
+        //    environmentController.SetChaos(mode == LevelMode.Chaos);
 
         if (librarian != null)
             librarian.SetMode(mode == LevelMode.Chaos ? LibrarianMode.Chaos : LibrarianMode.Normal);
@@ -246,7 +247,6 @@ public class LevelRunner : MonoBehaviour
             {
                 intervalSeconds = _diff.goodInterval,
                 speed = _diff.goodSpeed,
-                isEvil = false,
 
                 // chaos-only knobs (ignored by librarian when isEvil == false)
                 chaosBurstChance = 0f,
@@ -261,7 +261,6 @@ public class LevelRunner : MonoBehaviour
             {
                 intervalSeconds = _diff.badInterval,
                 speed = _diff.badSpeed,
-                isEvil = true,
 
                 chaosBurstChance = _diff.chaosBurstChance,
                 chaosBurstCount = _diff.chaosBurstCount
