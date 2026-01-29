@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -27,7 +28,7 @@ public class GameManager : MonoBehaviour
     public GameState State { get; private set; } = GameState.None;
     public int CurrentLevelBuildIndex { get; private set; }
 
-    public LevelRunner CurrentLevelRunner { get; private set; }
+    //public LevelRunner CurrentLevelRunner { get; private set; }
     public LevelStats LastLevelStats { get; private set; }
 
     private void Awake()
@@ -44,7 +45,8 @@ public class GameManager : MonoBehaviour
         CurrentLevelBuildIndex = startingLevelBuildIndex;
 
         SceneManager.sceneLoaded += HandleSceneLoaded;
-        SetState(GameState.None);
+        SetState(GameState.Playing);
+        TogglePause();
     }
 
     private void OnDestroy()
@@ -56,24 +58,26 @@ public class GameManager : MonoBehaviour
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         // Always reset timescale when entering a scene (avoid "stuck paused" bugs)
-        Time.timeScale = 1f;
+        // Time.timeScale = 1f;
+        // Debug.Log("HandleSceneLoaded");
 
-        CurrentLevelRunner = null;
+        // CurrentLevelRunner = null;
         SetState(GameState.None);
     }
 
-    public void RegisterLevelRunner(LevelRunner runner)
-    {
-        CurrentLevelRunner = runner;
-        SetState(GameState.Playing);
+    // public void RegisterLevelRunner(LevelRunner runner)
+    // {
+    //     CurrentLevelRunner = runner;
+    //     SetState(GameState.Playing);
 
-        // Jam default: auto-start gameplay when runner registers.
-        CurrentLevelRunner.StartLevel();
-    }
+    //     // Jam default: auto-start gameplay when runner registers.
+    //     CurrentLevelRunner.StartLevel();
+    // }
 
     public void LevelComplete(LevelStats stats)
     {
         Time.timeScale = 1f;
+        Debug.Log("LevelComplete");
         LastLevelStats = stats;
         SetState(GameState.LevelComplete);
     }
@@ -81,6 +85,7 @@ public class GameManager : MonoBehaviour
     public void GameOver(LevelStats stats)
     {
         Time.timeScale = 1f;
+        Debug.Log("GameOver");
         LastLevelStats = stats;
         SetState(GameState.GameOver);
     }
@@ -94,27 +99,31 @@ public class GameManager : MonoBehaviour
     public void Pause()
     {
         if (State != GameState.Playing) return;
+        Debug.Log("Game Paused");
 
         SetState(GameState.Paused);
 
-        if (pauseStopsTime)
-            Time.timeScale = 0f;
+        Time.timeScale = 0f;
+        Debug.Log("Game Paused 2");
+        
 
-        if (CurrentLevelRunner != null)
-            CurrentLevelRunner.OnPaused();
+        // if (CurrentLevelRunner != null)
+        //     CurrentLevelRunner.OnPaused();
     }
 
     public void Resume()
     {
         if (State != GameState.Paused) return;
 
-        if (pauseStopsTime)
-            Time.timeScale = 1f;
+        
+        Time.timeScale = 1f;
+        Debug.Log("Game Resumed");
+        
 
         SetState(GameState.Playing);
 
-        if (CurrentLevelRunner != null)
-            CurrentLevelRunner.OnResumed();
+        // if (CurrentLevelRunner != null)
+        //     CurrentLevelRunner.OnResumed();
     }
 
     public void AdvanceToNextLevel()
@@ -132,12 +141,14 @@ public class GameManager : MonoBehaviour
     public void RetryLevel()
     {
         Time.timeScale = 1f;
+        Debug.Log("Retrying level");
         LoadLevelByBuildIndex(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void LoadLevelByBuildIndex(int buildIndex)
     {
         Time.timeScale = 1f;
+        Debug.Log("Loading level by build index: " + buildIndex);
         SetState(GameState.None);
         SceneManager.LoadScene(buildIndex);
     }
