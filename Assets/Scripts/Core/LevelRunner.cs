@@ -103,7 +103,7 @@ public class LevelRunner : MonoBehaviour
         ChaosBias
     }
 
-    private void Awake()
+    private void Start()
     {
         if (GameManager.Instance != null)
             GameManager.Instance.RegisterLevelRunner(this);

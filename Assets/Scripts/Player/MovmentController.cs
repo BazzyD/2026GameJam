@@ -31,7 +31,6 @@ public class MovmentController : MonoBehaviour
     // Called automatically by PlayerInput "Send Messages"
     public void OnMove(InputValue value)
     {
-        // This captures -1, 0, or 1 instantly
         moveInput = value.Get<float>();
     }
 
