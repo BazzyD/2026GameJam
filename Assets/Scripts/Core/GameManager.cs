@@ -3,22 +3,35 @@ using UnityEngine.SceneManagement;
 
 public enum GameState
 {
-    Menu,
-    Playing,
-    Paused,
-    Win,
-    Lose
+    None = 0,
+    Playing = 1,
+    Paused = 2,
+    LevelComplete = 3,
+    GameOver = 4
 }
 
+/// <summary>
+/// Jam-friendly GameManager: method-driven, reference-based (no events).
+/// Owns high-level flow: start level, end level, advance/retry, pause/resume.
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    public GameState CurrentState { get; private set; }
+    [Header("Flow")]
+    [SerializeField] private int startingLevelBuildIndex = 0;
 
-    void Awake()
+    [Header("Pause")]
+    [SerializeField] private bool pauseStopsTime = true;
+
+    public GameState State { get; private set; } = GameState.None;
+    public int CurrentLevelBuildIndex { get; private set; }
+
+    public LevelRunner CurrentLevelRunner { get; private set; }
+    public LevelStats LastLevelStats { get; private set; }
+
+    private void Awake()
     {
-        // Singleton
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -28,26 +41,119 @@ public class GameManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        SetState(GameState.Playing);
+        CurrentLevelBuildIndex = startingLevelBuildIndex;
+
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+        SetState(GameState.None);
     }
 
-    public void SetState(GameState newState)
+    private void OnDestroy()
     {
-        if (CurrentState == newState) return;
-
-        CurrentState = newState;
-        Time.timeScale = (newState == GameState.Paused) ? 0f : 1f;
+        if (Instance == this)
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
     }
 
-    public void RestartLevel()
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Always reset timescale when entering a scene (avoid "stuck paused" bugs)
+        Time.timeScale = 1f;
+
+        CurrentLevelRunner = null;
+        SetState(GameState.None);
+    }
+
+    public void RegisterLevelRunner(LevelRunner runner)
+    {
+        CurrentLevelRunner = runner;
+        SetState(GameState.Playing);
+
+        // Jam default: auto-start gameplay when runner registers.
+        CurrentLevelRunner.StartLevel();
+    }
+
+    public void LevelComplete(LevelStats stats)
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        SetState(GameState.Playing);
+        LastLevelStats = stats;
+        SetState(GameState.LevelComplete);
     }
 
-    public void QuitGame()
+    public void GameOver(LevelStats stats)
     {
-        Application.Quit();
+        Time.timeScale = 1f;
+        LastLevelStats = stats;
+        SetState(GameState.GameOver);
     }
+
+    public void TogglePause()
+    {
+        if (State == GameState.Playing) Pause();
+        else if (State == GameState.Paused) Resume();
+    }
+
+    public void Pause()
+    {
+        if (State != GameState.Playing) return;
+
+        SetState(GameState.Paused);
+
+        if (pauseStopsTime)
+            Time.timeScale = 0f;
+
+        if (CurrentLevelRunner != null)
+            CurrentLevelRunner.OnPaused();
+    }
+
+    public void Resume()
+    {
+        if (State != GameState.Paused) return;
+
+        if (pauseStopsTime)
+            Time.timeScale = 1f;
+
+        SetState(GameState.Playing);
+
+        if (CurrentLevelRunner != null)
+            CurrentLevelRunner.OnResumed();
+    }
+
+    public void AdvanceToNextLevel()
+    {
+        Time.timeScale = 1f;
+
+        CurrentLevelBuildIndex++;
+
+        if (CurrentLevelBuildIndex >= SceneManager.sceneCountInBuildSettings)
+            CurrentLevelBuildIndex = SceneManager.GetActiveScene().buildIndex;
+
+        LoadLevelByBuildIndex(CurrentLevelBuildIndex);
+    }
+
+    public void RetryLevel()
+    {
+        Time.timeScale = 1f;
+        LoadLevelByBuildIndex(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void LoadLevelByBuildIndex(int buildIndex)
+    {
+        Time.timeScale = 1f;
+        SetState(GameState.None);
+        SceneManager.LoadScene(buildIndex);
+    }
+
+    private void SetState(GameState newState)
+    {
+        State = newState;
+    }
+}
+
+[System.Serializable]
+public class LevelStats
+{
+    public int goodCollected;
+    public int evilHitsTaken;
+    public int damageTaken;
+    public int roundsSurvived;
+    public float timeElapsed;
 }
