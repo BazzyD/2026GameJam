@@ -1,0 +1,134 @@
+using UnityEngine;
+using System.Collections;
+
+public enum EnemyState
+{
+    Idle,
+    NormalWalking,
+    NormalThrowing,
+    ChaosWalking,
+    ChaosThrowing
+}
+
+[RequireComponent(typeof(Rigidbody2D))]
+public class EnemyMovmentController : MonoBehaviour
+{
+    [Header("Movement Settings")]
+    [SerializeField] private float moveSpeed = 4f; // AI usually moves slower than players
+    [SerializeField] private float wanderTime = 2f; // How long to walk in one direction
+
+    [Header("Detection")]
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private float wallDetectionDistance = 0.6f;
+    [SerializeField] private bool avoidLedges = true;
+
+    private Rigidbody2D rb;
+    private Animator animator;
+    
+    private float direction;
+    private int facingDirection = 1;
+    private float stateTimer;
+
+    // We can use your Enum to control logic later
+    public EnemyState currentState = EnemyState.NormalWalking;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        rb.gravityScale = 1f; 
+        
+        // Start by moving right
+        direction = 1;
+        stateTimer = wanderTime;
+    }
+
+    private void Update()
+    {
+        HandleAI();
+        HandleAnimations();
+        HandleDirection();
+    }
+
+    private void HandleAI()
+    {
+        if (currentState == EnemyState.NormalWalking || currentState == EnemyState.ChaosWalking)
+        {
+            // 1. Timer-based random direction change
+            stateTimer -= Time.deltaTime;
+            if (stateTimer <= 0)
+            {
+                ChangeDirection();
+            }
+
+            // 2. Obstacle/Ledge detection
+            if (IsHittingWall() || (avoidLedges && IsAtLedge()))
+            {
+                ChangeDirection();
+            }
+        }
+        else if (currentState == EnemyState.Idle)
+        {
+            direction = 0;
+        }
+    }
+
+    private void ChangeDirection()
+    {
+        direction *= -1; // Flip direction
+        stateTimer = Random.Range(wanderTime * 0.5f, wanderTime * 1.5f); // Randomize next flip
+    }
+
+    private bool IsHittingWall()
+    {
+        // Shoot a ray forward to see if we are walking into a wall
+        Vector2 rayOrigin = transform.position;
+        RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.right * direction, wallDetectionDistance, groundLayer);
+        
+        return hit.collider != null;
+    }
+
+    private bool IsAtLedge()
+    {
+        // Shoot a ray down in front of the enemy to see if there is still floor
+        Vector2 rayOrigin = transform.position + new Vector3(direction * 0.5f, 0, 0);
+        RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, 1.0f, groundLayer);
+        
+        return hit.collider == null; // No floor = ledge
+    }
+
+    private void FixedUpdate()
+    {
+        rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocity.y);
+    }
+
+    private void HandleAnimations()
+    {
+        if (animator == null) return;
+        bool isMoving = Mathf.Abs(direction) > 0.01f;
+        animator.SetBool("IsMoving", isMoving);
+    }
+
+    private void HandleDirection()
+    {
+        if (direction > 0) facingDirection = 1;
+        else if (direction < 0) facingDirection = -1;
+
+        transform.localScale = new Vector3(facingDirection, 1f, 1f);
+    }
+
+    private void OnDrawGizmos()
+    {
+        // Visualize the wall sensor
+        Gizmos.color = Color.red;
+        Gizmos.DrawRay(transform.position, Vector2.right * direction * wallDetectionDistance);
+
+        // Visualize the ledge sensor
+        Gizmos.color = Color.blue;
+        Vector2 ledgeOrigin = transform.position + new Vector3(direction * 0.5f, 0, 0);
+        Gizmos.DrawRay(ledgeOrigin, Vector2.down * 1.0f);
+    }
+}
