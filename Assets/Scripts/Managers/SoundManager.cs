@@ -5,7 +5,7 @@ namespace Managers
 {
     public class SoundManager : MonoBehaviour
     {
-        public static SoundManager Instance { get; private set; }
+
 
         [Header("Menu Audio")] 
         [SerializeField] private AudioSource menusAudioSource;
@@ -20,17 +20,7 @@ namespace Managers
         [SerializeField] private float normalFadeoutDuration;
         [SerializeField] private float transitionDelayLength;
         private WaitForSeconds transitionDelay;
-        private void Awake()
-        {
-            if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
 
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
 
         private void Start()
         {
@@ -38,7 +28,11 @@ namespace Managers
             OnGameStateChanged(GameState.InMenu);
             transitionDelay = new (transitionAudioSource.clip.length);
         }
- 
+        private void OnDisable()
+        {
+            GameManager.OnStateChanged -= StateChanged;
+            GameManager.OnGameStateChanged -= OnGameStateChanged;
+        }
         private void StateChanged(ChaosState chaosState)
         {
             if (chaosState == ChaosState.NormalToChaos)

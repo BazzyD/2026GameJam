@@ -32,6 +32,11 @@ public class UIManager : MonoBehaviour
     {
         SubscribeToModeEvents();
     }
+    private void OnDisable()
+    {
+        GameManager.OnBadHit -= BadHit;
+        GameManager.OnGoodHit -= GoodHit;
+    }
     private void SubscribeToModeEvents()
     {
         GameManager.OnBadHit += BadHit;
