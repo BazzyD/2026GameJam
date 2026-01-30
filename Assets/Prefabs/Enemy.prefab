@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 523081910369257939}
   - component: {fileID: 6510716126897493073}
   - component: {fileID: 7788954496298176536}
+  - component: {fileID: 506843818323219508}
   - component: {fileID: 5508774938746019613}
-  - component: {fileID: 7540597637295673477}
   - component: {fileID: 1299456481281682089}
   m_Layer: 0
   m_Name: Enemy
@@ -123,6 +123,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &506843818323219508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3717377315127947882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61a4bd2e9854df44ba7f5a7473409d1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpawner
+  chaosAbsoluteMinSpawnRate: 0.1
+  chaosSpawnRateIncrease: 0.05
+  chaosSpawnSettings: {fileID: 11400000, guid: 579a01b0c3f9a6e49badb5fba7cf9555, type: 2}
+  normalSpawnSettings: {fileID: 11400000, guid: 295e9ec06e4e2714780073d161d4661d, type: 2}
 --- !u!95 &5508774938746019613
 Animator:
   serializedVersion: 7
@@ -145,30 +161,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7540597637295673477
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3717377315127947882}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a457b9f50bf512349a878f311cf36377, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovementController
-  moveSpeed: 15
-  wanderTime: 10
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  wallDetectionDistance: 5.5
-  goodProjectilePrefab: {fileID: 2878621509079499686, guid: b2f5b7c133b91a04eae091a35672e9a0, type: 3}
-  badProjectilePrefab: {fileID: 1145288085841774235, guid: f7b4403bbfe0e1841b9b202b0d57d710, type: 3}
-  throwPoint: {fileID: 8715810008818900005}
-  windupSeconds: 0.4
-  recoverySeconds: 0.4
-  currentState: 1
 --- !u!114 &1299456481281682089
 MonoBehaviour:
   m_ObjectHideFlags: 0

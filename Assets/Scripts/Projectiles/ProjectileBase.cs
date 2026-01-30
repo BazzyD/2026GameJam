@@ -6,10 +6,9 @@ public abstract class ProjectileBase : MonoBehaviour
     [SerializeField] protected int facingDirection;
 
     // Called when the enemy spawns it
-    public virtual void Initialize(int direction,float newSpeed)
+    public virtual void Initialize(int direction)
     {
         facingDirection = direction;
-        speed = newSpeed;
         Destroy(gameObject, 5f); // Universal cleanup
     }
 
@@ -26,6 +25,7 @@ public abstract class ProjectileBase : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             Impact(collision.gameObject);
+
             Destroy(gameObject);
         }
         else if (collision.gameObject.layer == LayerMask.NameToLayer("Ground"))

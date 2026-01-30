@@ -11,7 +11,6 @@ public class GoodProjectile : ProjectileBase
     protected override void Impact(GameObject player)
     {
         // Add score logic
-        //GameManager.Instance.AddScore(100);
-        Debug.Log("Clean impact! Points awarded.");
+        GameManager.Instance.GoodHit();
     }
 }

@@ -21,10 +21,7 @@ public class LegacyEnemyMovmentController : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float wallDetectionDistance = 5.5f;
 
-    [Header("Throwing Prefabs")]
-    [SerializeField] private GameObject goodProjectilePrefab;
-    [SerializeField] private GameObject badProjectilePrefab;
-    [SerializeField] private Transform throwPoint;
+
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -32,14 +29,6 @@ public class LegacyEnemyMovmentController : MonoBehaviour
     
     private float direction;
     private float stateTimer;
-
-    [Header("Combat Settings")]
-
-    [SerializeField] private float timeBetweenThrows = 3f; // How often to throw
-
-    private float throwTimer;
-    public bool changeToChaos=false;
-    private bool isActionLocked; // Prevents AI from trying to throw while already throwing
     private bool _isChaos = false;
 
     // We can use your Enum to control logic later
@@ -92,7 +81,6 @@ public class LegacyEnemyMovmentController : MonoBehaviour
 
     private void HandleAI()
     {
-        
         if (currentState == EnemyState.NormalWalking || currentState == EnemyState.ChaosWalking)
         {
             // 1. Timer-based random direction change
@@ -112,40 +100,10 @@ public class LegacyEnemyMovmentController : MonoBehaviour
         {
             direction = 0;
         }
-        // 2. THROWING LOGIC (Wrapped in its own lock)
-        if (!isActionLocked) 
-        {
-            throwTimer += Time.deltaTime;
-            if (throwTimer >= timeBetweenThrows)
-            {
-                
-                StartCoroutine(ThrowRoutine());
-                throwTimer = 0;
-            }
-        }
+        
 }
 
-private IEnumerator ThrowRoutine()
-{
-    isActionLocked = true; // Only locks the throwing, not the movement
 
-    if (animator != null) animator.SetTrigger("Throw");
-
-    yield return new WaitForSeconds(0.4f); // Animation wind-up
-
-    // Spawn Projectile
-    GameObject prefabToSpawn = _isChaos ? badProjectilePrefab : goodProjectilePrefab;
-    if (throwPoint != null && prefabToSpawn != null)
-    {
-        GameObject projObj = Instantiate(prefabToSpawn, throwPoint.position, Quaternion.identity);
-        ProjectileBase projScript = projObj.GetComponent<ProjectileBase>();
-        if (projScript != null) projScript.Initialize(direction > 0 ? 1 : -1); // Example speed value
-    }
-
-    yield return new WaitForSeconds(0.4f); // "Cooling down" the throw arm
-
-    isActionLocked = false; // Allow the next throw timer to start
-    }
 
     private void ChangeDirection(string reason)
     {

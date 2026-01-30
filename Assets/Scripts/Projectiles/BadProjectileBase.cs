@@ -8,8 +8,7 @@ public abstract class BadProjectileBase : ProjectileBase
         var controller = player.GetComponent<MovmentController>();
         if (controller != null)
         {
-            // Apply damage and knockback
-            //controller.ApplyKnockback(new Vector2(facingDirection, 0.5f), 10f);
+            GameManager.Instance.BadHit();
         }
     }
 }
