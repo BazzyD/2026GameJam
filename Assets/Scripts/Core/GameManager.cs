@@ -176,7 +176,7 @@ public class GameManager : MonoBehaviour
 
 
     /// <summary>
-    /// UI can call this any time to read current run + best run stats (game over screen)
+    /// UI can call this any time to read current run + best run stats from before this run (game over screen)
     /// </summary>
     public GameplayStats GetCurrentGameplayStats()
     {
@@ -194,7 +194,7 @@ public class GameManager : MonoBehaviour
 
     /// <summary>
     /// UI can call this any time to read the best run stats
-    /// (specific panel in the main menugame over screen + maybe also in game over screen)
+    /// (specific panel in the main menugame over screen )
     /// </summary>
     public GameplayStats GetBestRunStats()
     {
