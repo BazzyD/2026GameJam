@@ -11,8 +11,9 @@ namespace Projectiles
         private float startX;
         private float time;
 
-        override protected void Start()
+        protected override void Start()
         {
+            base.Start();
             startX = transform.position.x;
         }
         protected override void Move()
