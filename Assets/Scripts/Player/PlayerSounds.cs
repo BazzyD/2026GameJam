@@ -12,12 +12,12 @@ public class PlayerSounds : MonoBehaviour
         GameManager.OnBadHit += PlayBadHitSound;
     }
 
-    private void PlayGoodHitSound()
+    private void PlayGoodHitSound(int unused)
     {
         audioSource.PlayOneShot(goodHitSound);
     }
 
-    private void PlayBadHitSound()
+    private void PlayBadHitSound(int unused)
     {
         audioSource.PlayOneShot(badHitSound);
     }
