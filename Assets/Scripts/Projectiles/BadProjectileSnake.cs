@@ -11,7 +11,7 @@ namespace Projectiles
         private float startX;
         private float time;
 
-        private void Start()
+        override protected void Start()
         {
             startX = transform.position.x;
         }

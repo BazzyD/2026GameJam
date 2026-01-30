@@ -101,7 +101,10 @@ public class LegacyEnemyMovmentController : MonoBehaviour
         
 }
 
-
+    public void OnProJectileSpwan()
+    {
+        animator.SetTrigger("Throw");
+    }
 
     private void ChangeDirection()
     {

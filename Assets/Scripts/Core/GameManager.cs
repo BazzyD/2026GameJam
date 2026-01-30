@@ -119,6 +119,5 @@ public class GameManager : MonoBehaviour
     {
         score-=10;
         OnBadHit?.Invoke(score);
-
     }
 }

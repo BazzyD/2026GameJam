@@ -13,7 +13,7 @@ namespace Projectiles
         private bool dropping;
         private float direction;
 
-        void Start()
+        override protected void Start()
         {
             direction = Random.Range(0f, 1f) < 0.5f ? -1f : 1f;
             // Center is below the spawn point so the arc goes upward
