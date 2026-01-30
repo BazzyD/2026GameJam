@@ -168,7 +168,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &446948672410036215
 RectTransform:
   m_ObjectHideFlags: 0
@@ -719,10 +719,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3781312160056439206}
     m_Modifications:
-    - target: {fileID: 732732294253728205, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 8166710274925509176, guid: 8d61db36605b5454480e15ff4f48e4e1, type: 3}
     - target: {fileID: 4618576852192681849, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
       propertyPath: m_Name
       value: Quit
@@ -739,10 +735,6 @@ PrefabInstance:
       propertyPath: m_text
       value: Quit
       objectReference: {fileID: 0}
-    - target: {fileID: 7572791154020564011, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: 2e8d11ebc8591d449932782ad520bbd5, type: 2}
     - target: {fileID: 8497880194115640283, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1175,10 +1167,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 791386111079189976}
     m_Modifications:
-    - target: {fileID: 732732294253728205, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 8166710274925509176, guid: 8d61db36605b5454480e15ff4f48e4e1, type: 3}
     - target: {fileID: 4618576852192681849, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
       propertyPath: m_Name
       value: MainMenu
@@ -1196,9 +1184,17 @@ PrefabInstance:
       value: Main Menu
       objectReference: {fileID: 0}
     - target: {fileID: 7572791154020564011, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: 2e8d11ebc8591d449932782ad520bbd5, type: 2}
+      propertyPath: m_fontSize
+      value: 115
+      objectReference: {fileID: 0}
+    - target: {fileID: 7572791154020564011, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 115
+      objectReference: {fileID: 0}
+    - target: {fileID: 7572791154020564011, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8497880194115640283, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1297,10 +1293,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 446948672410036215}
     m_Modifications:
-    - target: {fileID: 732732294253728205, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 8166710274925509176, guid: 8d61db36605b5454480e15ff4f48e4e1, type: 3}
     - target: {fileID: 4618576852192681849, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
       propertyPath: m_Name
       value: MainMenu
@@ -1318,9 +1310,17 @@ PrefabInstance:
       value: Main Menu
       objectReference: {fileID: 0}
     - target: {fileID: 7572791154020564011, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: 2e8d11ebc8591d449932782ad520bbd5, type: 2}
+      propertyPath: m_fontSize
+      value: 115
+      objectReference: {fileID: 0}
+    - target: {fileID: 7572791154020564011, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 115
+      objectReference: {fileID: 0}
+    - target: {fileID: 7572791154020564011, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8497880194115640283, guid: b52a8b5b53a10d04e8e973cdc989c4d0, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

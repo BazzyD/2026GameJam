@@ -99,6 +99,7 @@ public class UIManager : MonoBehaviour
     {
         HideAll();
         menuUI.SetActive(true);
+        GameManager.Instance.NewGame();
     }
     public void StartNewGame()
     {
@@ -111,8 +112,10 @@ public class UIManager : MonoBehaviour
         hudUI.SetActive(true);
     }
     public void ShowGameOver() {
+        GameplayStats stats = GameManager.Instance.GetCurrentGameplayStats();
         HideAll();
         gameOverUI.SetActive(true);
+        
         GameManager.Instance.GameOver();
     }
 
