@@ -23,6 +23,7 @@ public class LevelRunner : MonoBehaviour
     [SerializeField] private int switchesStart = 1;
     [SerializeField] private int switchesIncreaseEveryNRounds = 2;
     [SerializeField] private int switchesMax = 6;
+    private int r=1;
 
     [SerializeField] private float randomnessStart = 0f;
     [SerializeField] private float randomnessPerRound = 0.08f;
@@ -41,31 +42,31 @@ public class LevelRunner : MonoBehaviour
 
     [SerializeField] private float chaosBiasStart = 0f;
 
-    [Header("Difficulty Steps (only 1–2 knobs change per round)")]
+    [Header("Difficulty Steps (only 1ï¿½2 knobs change per round)")]
     [Tooltip("Multiply interval by this when interval difficulty increases. Lower = harder. (0.85 = 15% faster)")]
-    [SerializeField] private float intervalStepMultiplier = 0.85f;
+    [SerializeField] private float intervalStepMultiplier = 0.45f;
 
     [Tooltip("Multiply speed by this when speed difficulty increases. (1.12 = 12% faster)")]
-    [SerializeField] private float speedStepMultiplier = 1.12f;
+    [SerializeField] private float speedStepMultiplier = 1.56f;
 
     [Tooltip("Add chance when burst chance increases. (+0.08 = +8%)")]
-    [SerializeField] private float burstChanceStepAdd = 0.08f;
+    [SerializeField] private float burstChanceStepAdd = 0.18f;
 
     [Tooltip("Add to burst count when it increases (rare).")]
     [SerializeField] private int burstCountStepAdd = 1;
 
     [Tooltip("Add to chaos bias when this knob is selected. (0.05 = noticeable)")]
-    [SerializeField] private float chaosBiasStepAdd = 0.05f;
+    [SerializeField] private float chaosBiasStepAdd = 0.15f;
 
     [Header("Difficulty Clamps")]
-    [SerializeField] private float goodIntervalMin = 0.25f;
-    [SerializeField] private float badIntervalMin = 0.18f;
+    [SerializeField] private float goodIntervalMin = 0.85f;
+    [SerializeField] private float badIntervalMin = 0.018f;
 
-    [SerializeField] private float goodSpeedMax = 18f;
-    [SerializeField] private float badSpeedMax = 22f;
+    [SerializeField] private float goodSpeedMax = 2f;
+    [SerializeField] private float badSpeedMax = 80f;
 
-    [SerializeField] private float chaosBurstChanceMax = 0.65f;
-    [SerializeField] private int chaosBurstCountMax = 4;
+    [SerializeField] private float chaosBurstChanceMax = 0.8f;
+    [SerializeField] private int chaosBurstCountMax = 12;
 
     [SerializeField] private float chaosBiasMax = 0.35f;
 
@@ -91,7 +92,7 @@ public class LevelRunner : MonoBehaviour
     // Current difficulty values (mutated per round, but stable within the round)
     private DifficultyState _diff;
 
-    // Which knobs exist (we’ll cycle them deterministically)
+    // Which knobs exist (we will cycle them deterministically)
     private enum DifficultyKnob
     {
         GoodSpeed,
@@ -142,14 +143,12 @@ public class LevelRunner : MonoBehaviour
 
     public void OnPaused()
     {
-        if (librarian != null)
-            librarian.StopThrowing();
+        librarian?.StopThrowing();
     }
 
     public void OnResumed()
     {
-        if (librarian != null)
-            librarian.StartThrowing();
+        librarian?.StartThrowing();
     }
 
     /// <summary>
@@ -163,12 +162,11 @@ public class LevelRunner : MonoBehaviour
     /// </summary>
     private IEnumerator LevelLoop()
     {
-        for (int r = 0; r < roundsInLevel; r++)
-        {
+        while(true){
             print("round " + (r + 1));
             CurrentRound = r;
 
-            // Update difficulty ONCE at the start of the round (1–2 knobs).
+            // Update difficulty ONCE at the start of the round (1ï¿½2 knobs).
             ApplyDifficultyStepsForRound(r);
 
             int switches = GetSwitchCountForRound(r);      // number of Normal/Chaos pairs in this round
@@ -203,14 +201,15 @@ public class LevelRunner : MonoBehaviour
             }
 
             _stats.roundsSurvived = r + 1;
+            r++;
         }
 
-        // Level completed
-        _stats.timeElapsed = Time.time - _levelStartTime;
-        StopLevel();
+        // // Level completed
+        // _stats.timeElapsed = Time.time - _levelStartTime;
+        // StopLevel();
 
-        if (GameManager.Instance != null)
-            GameManager.Instance.LevelComplete(_stats);
+        // if (GameManager.Instance != null)
+        //     GameManager.Instance.LevelComplete(_stats);
     }
 
 
@@ -232,8 +231,8 @@ public class LevelRunner : MonoBehaviour
         //if (environmentController != null)
         //    environmentController.SetChaos(mode == LevelMode.Chaos);
 
-        if (librarian != null)
-            librarian.SetMode(mode == LevelMode.Chaos ? LibrarianMode.Chaos : LibrarianMode.Normal);
+        //TODO!!!!!!!!!!!!!!!!!!
+        librarian?.SetMode(mode == LevelMode.Chaos ? LibrarianMode.Chaos : LibrarianMode.Normal);
     }
 
 
@@ -354,7 +353,7 @@ public class LevelRunner : MonoBehaviour
     private DifficultyKnob GetPrimaryKnobForRound(int roundIndex)
     {
         DifficultyKnob[] cycle =
-        {
+        [
             DifficultyKnob.GoodSpeed,
             DifficultyKnob.GoodInterval,
             DifficultyKnob.BadSpeed,
@@ -362,7 +361,7 @@ public class LevelRunner : MonoBehaviour
             DifficultyKnob.ChaosBurstChance,
             DifficultyKnob.ChaosBurstCount,
             DifficultyKnob.ChaosBias
-        };
+        ];
 
         int idx = (roundIndex - 1) % cycle.Length; // round 1 -> cycle[0]
         return cycle[idx];
@@ -375,7 +374,7 @@ public class LevelRunner : MonoBehaviour
     private DifficultyKnob GetSecondaryKnobForRound(int roundIndex, DifficultyKnob primary)
     {
         DifficultyKnob[] cycle =
-        {
+        [
             DifficultyKnob.GoodSpeed,
             DifficultyKnob.GoodInterval,
             DifficultyKnob.BadSpeed,
@@ -383,7 +382,7 @@ public class LevelRunner : MonoBehaviour
             DifficultyKnob.ChaosBurstChance,
             DifficultyKnob.ChaosBurstCount,
             DifficultyKnob.ChaosBias
-        };
+        ];
 
         int start = (roundIndex - 1) % cycle.Length;
         for (int i = 1; i <= cycle.Length; i++)
@@ -449,7 +448,6 @@ public class LevelRunner : MonoBehaviour
 
         _diff.chaosBias = Mathf.Clamp(_diff.chaosBias, 0f, chaosBiasMax);
     }
-
 
     private int GetSwitchCountForRound(int roundIndex)
     {

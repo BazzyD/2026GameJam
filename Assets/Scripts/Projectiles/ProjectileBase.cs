@@ -6,9 +6,10 @@ public abstract class ProjectileBase : MonoBehaviour
     protected int facingDirection;
 
     // Called when the enemy spawns it
-    public virtual void Initialize(int direction)
+    public virtual void Initialize(int direction,float newSpeed)
     {
         facingDirection = direction;
+        speed = newSpeed;
         Destroy(gameObject, 5f); // Universal cleanup
     }
 
