@@ -96,7 +96,7 @@ public class UIManager : MonoBehaviour
         pauseUI.SetActive(true);
         GameManager.Instance.TogglePause();
     }
-
+    
     public void Quit()
     {
         Application.Quit();
