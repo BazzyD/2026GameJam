@@ -13,8 +13,6 @@ public class UIManager : MonoBehaviour
 
     public TextMeshProUGUI scoreText;
 
-    
-
     private void Awake()
     {
         // Singleton pattern
@@ -25,12 +23,12 @@ public class UIManager : MonoBehaviour
         }
 
         Instance = this;
+        SubscribeToModeEvents();
         DontDestroyOnLoad(gameObject);
-        ShowMainMenu();
     }
     private void Start()
     {
-        SubscribeToModeEvents();
+        ShowMainMenu();
     }
     private void OnDisable()
     {
