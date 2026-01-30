@@ -49,10 +49,9 @@ public class MovmentController : MonoBehaviour
         if (animator != null)
         {
             animator.SetTrigger("Hurt");
-            if(score < 0)
+            if(score <= 0)
             {
                 animator.SetBool("IsDead", true);
-                
             }
         }
     }

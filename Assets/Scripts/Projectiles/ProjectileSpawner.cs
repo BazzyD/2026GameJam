@@ -1,6 +1,7 @@
-using System.Diagnostics;
+
 using Projectiles;
 using UnityEngine;
+using UnityEngine.Events;  
 using Random = UnityEngine.Random;
 
 public class ProjectileSpawner : MonoBehaviour
@@ -9,7 +10,7 @@ public class ProjectileSpawner : MonoBehaviour
     [SerializeField] protected float chaosSpawnRateIncrease;
     [SerializeField] protected ProjectileSpawnSettings chaosSpawnSettings;
     [SerializeField] protected ProjectileSpawnSettings normalSpawnSettings;
-    
+    [SerializeField] protected UnityEvent OnSpawnProjectile;
     protected ProjectileSpawnSettings currentSpawnSettings;
     protected float chaosSpawnMinTime;
     protected float chaosSpawnMaxTime;
@@ -47,6 +48,7 @@ public class ProjectileSpawner : MonoBehaviour
 
     private void OnStateChange(ChaosState chaosState)
     {
+        isChaosState = chaosState == ChaosState.Chaos;
         currentSpawnSettings = chaosState == ChaosState.Chaos ? chaosSpawnSettings : normalSpawnSettings;
         if (chaosState !=  ChaosState.Chaos)
         {
@@ -61,6 +63,10 @@ public class ProjectileSpawner : MonoBehaviour
     }
     private void SpawnProjectile()
     {
+        if(isChaosState)
+        {
+            OnSpawnProjectile?.Invoke();
+        }
         ProjectileBase projectile = currentSpawnSettings.GetRandomProjectile();
         Instantiate(projectile, transform.position, Quaternion.identity);
     }

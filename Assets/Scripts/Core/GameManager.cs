@@ -5,13 +5,30 @@ using UnityEngine.SceneManagement;
 public enum GameState
 {
     None = 0,
-    InMenu = 1,      // boot / menu state
+    InMenu = 1,      
     Playing = 2,
     Paused = 3,
     GameOver = 4
 }
 
+[Serializable]
+public struct GameplayStats
+{
+    // Current run
+    public float elapsedTimeSeconds;
+    public int currentScore;
+    public int maxScoreThisRun;
 
+    // Best run (persisted)
+    public float bestSurvivalTimeSeconds;
+    public int bestRunMaxScore;
+
+    public override string ToString()
+    {
+        return $"Run: t={elapsedTimeSeconds:0.00}s score={currentScore} max={maxScoreThisRun} | " +
+               $"Best: t={bestSurvivalTimeSeconds:0.00}s max={bestRunMaxScore}";
+    }
+}
 
 public class GameManager : MonoBehaviour
 {
@@ -23,13 +40,30 @@ public class GameManager : MonoBehaviour
     public static event Action<ChaosState> OnStateChanged;
     public static event Action<GameState> OnGameStateChanged;
 
-
     public ChaosState CurrentChaosState => chaosSystem.CurrentChaosState;
     private ChaosState lastChaosState;
-    
+
     public static event Action<int> OnBadHit;
     public static event Action<int> OnGoodHit;
-    private int score=1;
+
+
+    [Header("Score Settings")]
+    [SerializeField] private int startingScore = 0;
+    [SerializeField] private int goodHitDelta = 6;
+    [SerializeField] private int badHitDelta = 10; 
+
+    private int score;
+    private int maxScoreThisRun;
+
+    private float runStartTime;
+    private bool runActive;
+
+    private float bestSurvivalTimeSeconds;
+    private int bestRunMaxScore;
+
+    private const string PP_BEST_TIME = "BEST_SURVIVAL_TIME_SECONDS";
+    private const string PP_BEST_MAXSCORE = "BEST_RUN_MAX_SCORE";
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -40,15 +74,18 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        LoadBestRun();
         SetState(GameState.InMenu);
     }
+
     private void Update()
     {
         if (State != GameState.Playing)
             return;
 
         chaosSystem.Update(Time.deltaTime);
-        if(lastChaosState != chaosSystem.CurrentChaosState)
+        if (lastChaosState != chaosSystem.CurrentChaosState)
         {
             lastChaosState = chaosSystem.CurrentChaosState;
             OnStateChanged?.Invoke(lastChaosState);
@@ -57,20 +94,28 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
-        SetState(GameState.Playing);
-        chaosSystem.Initialize();
+        score = startingScore;
+        maxScoreThisRun = score;
 
+        runStartTime = Time.time;
+        runActive = true;
+
+        SetState(GameState.Playing);
+
+        chaosSystem.Initialize();
         lastChaosState = chaosSystem.CurrentChaosState;
         OnStateChanged?.Invoke(lastChaosState);
 
         Time.timeScale = 1f;
     }
 
-
     public void GameOver()
     {
+        SaveBestRunIfImproved();
+
+        runActive = false;
+
         Time.timeScale = 0f;
-        //LastLevelStats = stats;
         SetState(GameState.GameOver);
     }
 
@@ -84,6 +129,9 @@ public class GameManager : MonoBehaviour
     {
         if (State != GameState.Playing)
             return;
+
+        // If player alt-tabs or pauses then quits, we still want best saved
+        SaveBestRunIfImproved();
 
         SetState(GameState.Paused);
         Time.timeScale = 0f;
@@ -100,25 +148,109 @@ public class GameManager : MonoBehaviour
 
     public void RetryLevel()
     {
-        //since we decided on one infinite level, we just start the game again'
-        // its in a separate method in case we do have some other logic for retry later
+        // infinite level -> restart run logic
         StartGame();
     }
+
     public void SetState(GameState newState)
     {
         State = newState;
         OnGameStateChanged?.Invoke(State);
     }
 
+
     public void GoodHit()
     {
-        score+=6;
+        score += goodHitDelta;
+        if (score > maxScoreThisRun) maxScoreThisRun = score;
+
         OnGoodHit?.Invoke(score);
     }
+
     public void BadHit()
     {
-        score-=10;
-        OnBadHit?.Invoke(score);
+        score -= badHitDelta;
 
+        OnBadHit?.Invoke(score);
+    }
+
+
+    /// <summary>
+    /// UI can call this any time to read current run + best run stats from before this run (game over screen)
+    /// </summary>
+    public GameplayStats GetCurrentGameplayStats()
+    {
+        float elapsed = GetCurrentRunElapsedSeconds();
+
+        return new GameplayStats
+        {
+            elapsedTimeSeconds = elapsed,
+            currentScore = score,
+            maxScoreThisRun = maxScoreThisRun,
+            bestSurvivalTimeSeconds = bestSurvivalTimeSeconds,
+            bestRunMaxScore = bestRunMaxScore
+        };
+    }
+
+    /// <summary>
+    /// UI can call this any time to read the best run stats
+    /// (specific panel in the main menugame over screen )
+    /// </summary>
+    public GameplayStats GetBestRunStats()
+    {
+        return new GameplayStats
+        {
+            elapsedTimeSeconds = 0f,
+            currentScore = 0,
+            maxScoreThisRun = 0,
+            bestSurvivalTimeSeconds = bestSurvivalTimeSeconds,
+            bestRunMaxScore = bestRunMaxScore
+        };
+    }
+
+
+    private float GetCurrentRunElapsedSeconds()
+    {
+        if (!runActive) return 0f;
+        if (State != GameState.Playing && State != GameState.Paused && State != GameState.GameOver)
+            return 0f;
+
+        return Mathf.Max(0f, Time.time - runStartTime);
+    }
+
+    private void LoadBestRun()
+    {
+        bestSurvivalTimeSeconds = PlayerPrefs.GetFloat(PP_BEST_TIME, 0f);
+        bestRunMaxScore = PlayerPrefs.GetInt(PP_BEST_MAXSCORE, 0);
+    }
+
+    private void SaveBestRunIfImproved()
+    {
+        if (!runActive) return;
+
+        float elapsed = GetCurrentRunElapsedSeconds();
+
+        // Best run is based SOLELY on survival time (your requirement)
+        if (elapsed > bestSurvivalTimeSeconds)
+        {
+            bestSurvivalTimeSeconds = elapsed;
+            bestRunMaxScore = maxScoreThisRun;
+
+            PlayerPrefs.SetFloat(PP_BEST_TIME, bestSurvivalTimeSeconds);
+            PlayerPrefs.SetInt(PP_BEST_MAXSCORE, bestRunMaxScore);
+            PlayerPrefs.Save();
+        }
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveBestRunIfImproved();
+    }
+
+    private void OnApplicationPause(bool pause)
+    {
+        // alt-tab safety
+        if (pause)
+            SaveBestRunIfImproved();
     }
 }
