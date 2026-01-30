@@ -1,14 +1,7 @@
 using UnityEngine;
 
-public class BadProjectile : ProjectileBase
+public abstract class BadProjectileBase : ProjectileBase
 {
-    protected override void Move()
-    {
-        // Moves at a 45-degree downward angle
-        Vector2 angleDir = new Vector2(facingDirection, -1f).normalized;
-        transform.Translate(angleDir * speed * Time.deltaTime);
-    }
-
     protected override void Impact(GameObject player)
     {
         // Hurt the player logic
