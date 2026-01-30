@@ -74,12 +74,15 @@ public class UIManager : MonoBehaviour
         HideAll();
         menuUI.SetActive(true);
     }
-
+    public void StartNewGame()
+    {
+        ShowGamePlay();
+        GameManager.Instance.StartGame();
+    }
     public void ShowGamePlay()
     {
         HideAll();
         hudUI.SetActive(true);
-        GameManager.Instance.StartGame();
     }
     public void ShowGameOver() {
         HideAll();

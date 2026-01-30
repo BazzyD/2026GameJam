@@ -94,6 +94,7 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
+        
         score = startingScore;
         maxScoreThisRun = score;
 
@@ -149,7 +150,7 @@ public class GameManager : MonoBehaviour
     public void RetryLevel()
     {
         // infinite level -> restart run logic
-        StartGame();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void SetState(GameState newState)
