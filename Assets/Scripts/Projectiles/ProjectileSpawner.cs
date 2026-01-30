@@ -21,6 +21,7 @@ public class ProjectileSpawner : MonoBehaviour
     void Start()
     {
         isChaosState = false;
+        currentSpawnSettings = normalSpawnSettings;
         chaosSpawnMinTime = chaosSpawnSettings.MinSpawnTime;
         chaosSpawnMaxTime = chaosSpawnSettings.MaxSpawnTime;
         RandomizeNextSpawnTime();
@@ -29,7 +30,10 @@ public class ProjectileSpawner : MonoBehaviour
     
     private void Update()
     {
-        
+        if (GameManager.Instance.State != GameState.Playing)
+        {
+            return;
+        }
         timer += Time.deltaTime;
         if (timer < nextSpawnTime)
         {

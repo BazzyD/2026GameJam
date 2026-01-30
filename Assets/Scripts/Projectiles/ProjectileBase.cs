@@ -3,12 +3,10 @@ using UnityEngine;
 public abstract class ProjectileBase : MonoBehaviour
 {
     [SerializeField] protected float speed = 5f;
-    [SerializeField] protected int facingDirection;
 
     // Called when the enemy spawns it
-    public virtual void Initialize(int direction)
+    public virtual void Initialize()
     {
-        facingDirection = direction;
         Destroy(gameObject, 5f); // Universal cleanup
     }
 

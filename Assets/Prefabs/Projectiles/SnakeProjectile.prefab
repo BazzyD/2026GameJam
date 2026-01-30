@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.49595, y: 4.37397, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 10, y: 10, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -153,8 +153,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25286de4725647d5826d75e9dc72ecf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectiles.BadProjectileSnake
-  speed: 5
-  downwardSpeed: 5
-  horizontalAmplitude: 1
+  speed: 35
+  horizontalAmplitude: 15
   horizontalFrequency: 3
-  horizontalRandomOffset: 0.2

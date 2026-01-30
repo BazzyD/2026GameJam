@@ -4,9 +4,6 @@ namespace Projectiles
 {
     public class BadProjectileLinear : BadProjectileBase
     {
-        [Header("Movement")]
-        public float downwardSpeed = 5f;
-
         [SerializeField] private float coneSize = 30f;
 
         private Vector3 direction;

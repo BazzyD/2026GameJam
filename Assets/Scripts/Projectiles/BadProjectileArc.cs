@@ -4,11 +4,10 @@ namespace Projectiles
 {
     public class BadProjectileArc : BadProjectileBase
     {
-        [Header("Arc")] public float radius = 2f;
+        [Header("Arc")] 
+        public float radius = 2f;
         public float arcDuration = 0.6f;
-
-        [Header("Drop")] public float dropSpeed = 6f;
-
+        
         private Vector3 center;
         private float time;
         private bool dropping;
@@ -43,7 +42,7 @@ namespace Projectiles
             }
             else
             {
-                transform.position += Vector3.down * dropSpeed * Time.deltaTime;
+                transform.position += Vector3.down * speed * Time.deltaTime;
             }
         }
     }
