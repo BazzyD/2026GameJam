@@ -31,18 +31,21 @@ public class MovmentController : MonoBehaviour
     // Called automatically by PlayerInput "Send Messages"
     public void OnMove(InputValue value)
     {
-        // This captures -1, 0, or 1 instantly
         moveInput = value.Get<float>();
     }
 
     private void Update()
     {
+        if (GameManager.Instance.State != GameState.Playing)
+            return;
         HandleAnimations();
         HandleDirection();
     }
 
     private void FixedUpdate()
     {
+        if (GameManager.Instance.State != GameState.Playing)
+            return;
         // Direct Velocity Injection (Instant start/stop)
         // We keep the current Y velocity to allow gravity/falling to work
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
