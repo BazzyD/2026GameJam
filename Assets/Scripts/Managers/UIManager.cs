@@ -13,7 +13,7 @@ public class UIManager : MonoBehaviour
 
     public TextMeshProUGUI scoreText;
 
-    private int score=0;
+    
 
     private void Awake()
     {
@@ -37,20 +37,17 @@ public class UIManager : MonoBehaviour
         GameManager.OnBadHit += BadHit;
         GameManager.OnGoodHit += GoodHit;
     }
-    private void BadHit()
+    private void BadHit(int score)
     {
-        score -= 10;
         if(score < 0){ 
             score = 0;
             scoreText.text = score.ToString();
-            ShowGameOver();
             return;
         }
         scoreText.text = score.ToString();
     }
-    private void GoodHit()
+    private void GoodHit(int score)
     {
-        score += 6;
         scoreText.text = score.ToString();
     }
     private void Update() {
@@ -96,7 +93,7 @@ public class UIManager : MonoBehaviour
         pauseUI.SetActive(true);
         GameManager.Instance.TogglePause();
     }
-    
+
     public void Quit()
     {
         Application.Quit();

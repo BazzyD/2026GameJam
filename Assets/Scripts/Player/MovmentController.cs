@@ -44,12 +44,21 @@ public class MovmentController : MonoBehaviour
             animator.SetBool("IsChaos", chaosState == ChaosState.Chaos);
         }
     }
-    private void GetHit()
+    private void GetHit(int score)
     {
         if (animator != null)
         {
             animator.SetTrigger("Hurt");
+            if(score < 0)
+            {
+                animator.SetBool("IsDead", true);
+                
+            }
         }
+    }
+    public void Die()
+    {
+       UIManager.Instance.ShowGameOver();
     }
     // Called automatically by PlayerInput "Send Messages"
     public void OnMove(InputValue value)
