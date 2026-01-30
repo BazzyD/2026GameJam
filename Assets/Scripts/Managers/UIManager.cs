@@ -56,7 +56,7 @@ public class UIManager : MonoBehaviour
                 ShowPauseMenu();
             }
             else if (GameManager.Instance.State == GameState.Paused) {
-                ShowGamePlay();
+                Resume();
             }
         }
     }
@@ -68,7 +68,30 @@ public class UIManager : MonoBehaviour
         gameOverUI.SetActive(false);
     }
 
+    public void Resume()
+    {
+        ShowGamePlay();
+        GameManager.Instance.TogglePause();
+    }
+    public void Restart()
+    {
+        int buildIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
 
+        void OnLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            if (scene.buildIndex != buildIndex) return;
+
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnLoaded;
+
+            // Only hide the menu when the scene is actually done loading
+            HideAll();
+            hudUI.SetActive(true);
+        }
+
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnLoaded;
+
+        GameManager.Instance.Restart();
+    }
     public void ShowMainMenu()
     {
         HideAll();
