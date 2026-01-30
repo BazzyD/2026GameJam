@@ -16,8 +16,7 @@ public class EnvironmentManager : MonoBehaviour
     [Header("Chromatic Aberration Jitter")]
     [SerializeField, Range(0f, 1f)] private float chromaMax = 0.5f;
     [SerializeField] private float jitterRate = 35f;
-    [SerializeField] private float settleToZeroDuration = 0.15f;
-    [SerializeField] private bool useUnscaledTime = false;        
+    [SerializeField] private float settleToZeroDuration = 0.15f;      
 
     private ChromaticAberration _chroma;
     private Coroutine _chromaJitterCo;
@@ -113,10 +112,7 @@ public class EnvironmentManager : MonoBehaviour
         {
             _chroma.intensity.value = UnityEngine.Random.Range(0f, chromaMax);
 
-            if (useUnscaledTime)
-                yield return new WaitForSecondsRealtime(step);
-            else
-                yield return new WaitForSeconds(step);
+            yield return new WaitForSeconds(step);
         }
     }
 
@@ -135,7 +131,7 @@ public class EnvironmentManager : MonoBehaviour
 
         while (t < settleToZeroDuration)
         {
-            float dt = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
+            float dt = Time.deltaTime;
             t += dt;
 
             float a = Mathf.Clamp01(t / settleToZeroDuration);
