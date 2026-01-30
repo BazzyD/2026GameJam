@@ -3,11 +3,11 @@ using UnityEngine;
 public abstract class ProjectileBase : MonoBehaviour
 {
     [SerializeField] protected float speed = 5f;
+    [SerializeField] protected float timeToSelfDestruct = 5f;
 
-    // Called when the enemy spawns it
-    public virtual void Initialize()
+    protected virtual void Start()
     {
-        Destroy(gameObject, 5f); // Universal cleanup
+        Destroy(gameObject, timeToSelfDestruct); // Universal cleanup
     }
 
     protected abstract void Move(); // Each script must implement this differently
