@@ -23,23 +23,23 @@ namespace Managers
             backgroundChaoticMusicSource.Pause();
             transitionDelay = new (transitionAudioSource.clip.length);
         }
-
-        void Update()
+ 
+        private void StateChanged(bool isChaos)
         {
-            if (Input.GetKeyDown(KeyCode.C))
+            if (isChaos)
             {
                 SwitchToChaosMode();
             }
-
-            if (Input.GetKeyDown(KeyCode.N))
+            else
             {
                 SwitchToNormalMode();
             }
         }
+
         
         private void SubscribeToModeEvents()
         {
-            
+            GameManager.OnStateChanged += StateChanged;
         }
         
         public void SwitchToChaosMode()

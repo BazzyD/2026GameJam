@@ -166,7 +166,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b637e2a4db56f3479d2ecbba50837b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovmentController
-  moveSpeed: 15
+  moveSpeed: 35
+  changeToChaos: 0
 --- !u!70 &271368661620157621
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

@@ -1,14 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public enum EnemyState
-{
-    Idle,
-    NormalWalking,
-    NormalThrowing,
-    ChaosWalking,
-    ChaosThrowing
-}
+
 
 /// <summary>
 /// [CHANGED] Added: explicit mode enum that LevelRunner sets (Normal vs Chaos).
@@ -156,6 +149,7 @@ public class EnemyMovementController : MonoBehaviour
         if (animator == null) return;
         bool isMoving = Mathf.Abs(direction) > 0.01f;
         animator.SetBool("IsMoving", isMoving);
+        animator.SetBool("IsChaos", true);
     }
 
     private void HandleDirection()
@@ -322,7 +316,7 @@ public class EnemyMovementController : MonoBehaviour
         GameObject projObj = Instantiate(prefabToSpawn, throwPoint.position, Quaternion.identity);
 
         ProjectileBase projScript = projObj.GetComponent<ProjectileBase>();
-        projScript?.Initialize(facingDirection,_settings.speed);
+        projScript?.Initialize(facingDirection);
         
     }
 
