@@ -1173,6 +1173,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
+      propertyPath: OnSpawnProjectile.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
       propertyPath: OnSpawn.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1976586076}
@@ -1185,11 +1189,35 @@ PrefabInstance:
       value: TriggerThrowAnimation
       objectReference: {fileID: 0}
     - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
+      propertyPath: OnSpawnProjectile.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
+      propertyPath: OnSpawnProjectile.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1976586076}
+    - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
+      propertyPath: OnSpawnProjectile.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
+      propertyPath: OnSpawnProjectile.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnProJectileSpwan
+      objectReference: {fileID: 0}
+    - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
       propertyPath: OnSpawn.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: LegacyEnemyMovmentController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
+      propertyPath: OnSpawnProjectile.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LegacyEnemyMovmentController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
       propertyPath: OnSpawn.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 506843818323219508, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
+      propertyPath: OnSpawnProjectile.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 523081910369257939, guid: 904f94fbe75f8d44dbbb345215870514, type: 3}
