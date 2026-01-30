@@ -19,10 +19,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ChaosSystem chaosSystem = new ChaosSystem();
     public bool IsChaos { get; private set; } = false;
     public static event Action<bool> OnStateChanged;
+    public static event Action<GameState> OnGameStateChanged;
     public static event Action OnBadHit;
     public static event Action OnGoodHit;
-    public LevelStats LastLevelStats { get; private set; }
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -100,6 +99,7 @@ public class GameManager : MonoBehaviour
     public void SetState(GameState newState)
     {
         State = newState;
+        OnGameStateChanged?.Invoke(State);
     }
 
     public void GoodHit()
@@ -110,14 +110,4 @@ public class GameManager : MonoBehaviour
     {
         OnBadHit?.Invoke();
     }
-}
-
-[System.Serializable]
-public class LevelStats
-{
-    public int goodCollected;
-    public int evilHitsTaken;
-    public int damageTaken;
-    public int roundsSurvived;
-    public float timeElapsed;
 }
