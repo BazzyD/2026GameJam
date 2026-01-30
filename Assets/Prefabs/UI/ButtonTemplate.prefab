@@ -35,7 +35,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -6}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7266805425397752625
@@ -93,8 +93,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 125
-  m_fontSizeBase: 125
+  m_fontSize: 150
+  m_fontSizeBase: 150
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -132,7 +132,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 39.07556}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -151,8 +151,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIThemeTextSwapper
   text: {fileID: 7572791154020564011}
-  normalMaterialPreset: {fileID: 0}
-  chaosMaterialPreset: {fileID: 0}
+  normalMaterialPreset: {fileID: 2100000, guid: 678ba18a865e7c44c9be8220a20cd55a, type: 2}
+  chaosMaterialPreset: {fileID: 2100000, guid: 2e8d11ebc8591d449932782ad520bbd5, type: 2}
 --- !u!1 &4618576852192681849
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,7 +190,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 116.73303}
+  m_AnchoredPosition: {x: 0, y: 110.8}
   m_SizeDelta: {x: 580, y: 218}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7895762425583677688
@@ -221,7 +221,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2615874204119335, guid: cd9026fcf3142084b9417b903cc28b36, type: 3}
+  m_Sprite: {fileID: -5225540622116197949, guid: b3eb71475c09ac04f9418b03342b8111, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -300,5 +300,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.UIThemeImageSwapper
   image: {fileID: 732732294253728205}
-  normalSprite: {fileID: 0}
-  chaosSprite: {fileID: 0}
+  normalSprite: {fileID: -4093620233156422854, guid: 93e2dbb1871b5724086540965de747ef, type: 3}
+  chaosSprite: {fileID: 2374150948025172501, guid: e44d116ba78ddcc4ba174fd3b02eaf17, type: 3}

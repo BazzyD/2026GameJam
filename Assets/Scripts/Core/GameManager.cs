@@ -95,10 +95,13 @@ public class GameManager : MonoBehaviour
             OnStateChanged?.Invoke(lastChaosState);
         }
     }
-
+    public void NewGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SetState(GameState.InMenu);
+    }
     public void StartGame()
     {
-        
         score = startingScore;
         maxScoreThisRun = score;
 

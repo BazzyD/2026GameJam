@@ -26,7 +26,8 @@ public class UIManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        ShowMainMenu();
+        HideAll();
+        menuUI.SetActive(true);
     }
     private void Start()
     {
@@ -101,6 +102,7 @@ public class UIManager : MonoBehaviour
     {
         HideAll();
         menuUI.SetActive(true);
+        GameManager.Instance.NewGame();
     }
     public void StartNewGame()
     {
