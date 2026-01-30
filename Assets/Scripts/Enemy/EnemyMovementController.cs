@@ -38,7 +38,7 @@ public class EnemyMovementController : MonoBehaviour
 {
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 4f;
-    [SerializeField] private float wanderTime = 2f;
+    [SerializeField] private float wanderTime = 5f;
 
     [Header("Detection")]
     [SerializeField] private LayerMask groundLayer;
