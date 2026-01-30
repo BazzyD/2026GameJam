@@ -52,7 +52,7 @@ public class UIManager : MonoBehaviour
     {
         HideAll();
         hudUI.SetActive(true);
-        GameManager.Instance.TogglePause();
+        GameManager.Instance.StartGame();
     }
     public void ShowGameOver() {
         HideAll();
