@@ -76,6 +76,10 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         LoadBestRun();
+    }
+
+    private void Start()
+    {
         SetState(GameState.InMenu);
     }
 

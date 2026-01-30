@@ -19,14 +19,11 @@ namespace Managers
         
         [SerializeField] private float normalFadeoutDuration;
         [SerializeField] private float transitionDelayLength;
-        private WaitForSeconds transitionDelay;
 
 
-        private void Start()
+        private void Awake()
         {
             SubscribeToModeEvents();
-            OnGameStateChanged(GameState.InMenu);
-            transitionDelay = new (transitionAudioSource.clip.length);
         }
         private void OnDisable()
         {
