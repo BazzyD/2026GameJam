@@ -14,6 +14,7 @@ namespace UI
         private void Start()
         {
             GameManager.OnStateChanged += ChangeTheme;
+            ChangeTheme(GameManager.Instance.CurrentChaosState);
         }
 
         private void ChangeTheme(ChaosState state)

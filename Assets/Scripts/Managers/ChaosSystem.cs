@@ -78,6 +78,10 @@ public class ChaosSystem
         }
     }
 
+    public void ForceStateChange(ChaosState newState)
+    {
+        currentChaosState = newState;
+    }
     private void EnterTransitionToChaosMode()
     {
         currentChaosState = ChaosState.NormalToChaos;

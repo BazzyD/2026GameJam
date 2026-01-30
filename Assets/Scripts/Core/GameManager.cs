@@ -91,18 +91,20 @@ public class GameManager : MonoBehaviour
         chaosSystem.Update(Time.deltaTime);
         if (lastChaosState != chaosSystem.CurrentChaosState)
         {
-            lastChaosState = chaosSystem.CurrentChaosState;
-            OnStateChanged?.Invoke(lastChaosState);
+            UpdateChaosState();
         }
     }
     public void NewGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         SetState(GameState.InMenu);
+        chaosSystem.ForceStateChange(ChaosState.Normal);
+        UpdateChaosState();
     }
     public void StartGame()
     {
         score = startingScore;
+        OnGoodHit?.Invoke(score);
         maxScoreThisRun = score;
 
         runStartTime = Time.time;
@@ -111,8 +113,7 @@ public class GameManager : MonoBehaviour
         SetState(GameState.Playing);
 
         chaosSystem.Initialize();
-        lastChaosState = chaosSystem.CurrentChaosState;
-        OnStateChanged?.Invoke(lastChaosState);
+        UpdateChaosState();
 
         Time.timeScale = 1f;
     }
@@ -261,6 +262,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void UpdateChaosState()
+    {
+        lastChaosState = chaosSystem.CurrentChaosState;
+        OnStateChanged?.Invoke(lastChaosState);
+
+    }
     private void OnApplicationQuit()
     {
         SaveBestRunIfImproved();

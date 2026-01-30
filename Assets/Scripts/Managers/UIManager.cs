@@ -28,7 +28,8 @@ public class UIManager : MonoBehaviour
     }
     private void Start()
     {
-        ShowMainMenu();
+        HideAll();
+        menuUI.SetActive(true);
     }
     private void OnDisable()
     {
