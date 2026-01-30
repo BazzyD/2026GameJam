@@ -3,7 +3,7 @@ using UnityEngine;
 public abstract class ProjectileBase : MonoBehaviour
 {
     [SerializeField] protected float speed = 5f;
-    protected int facingDirection;
+    [SerializeField] protected int facingDirection;
 
     // Called when the enemy spawns it
     public virtual void Initialize(int direction,float newSpeed)
