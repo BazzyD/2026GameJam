@@ -68,5 +68,5 @@ MonoBehaviour:
   jitterRate: 7
   settleToZeroDuration: 0.15
   filmGrainIntensifyDuration: 1.5
-  vignetteMaxIntensity: 0.65
+  vignetteMaxIntensity: 0.5
   vignettePulseDuration: 0.33
