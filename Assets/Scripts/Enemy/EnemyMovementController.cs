@@ -316,7 +316,7 @@ public class EnemyMovementController : MonoBehaviour
         GameObject projObj = Instantiate(prefabToSpawn, throwPoint.position, Quaternion.identity);
 
         ProjectileBase projScript = projObj.GetComponent<ProjectileBase>();
-        projScript?.Initialize(facingDirection);
+        projScript?.Initialize();
         
     }
 

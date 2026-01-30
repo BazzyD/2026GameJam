@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1644c5acad54a8b90849df1e175a49a, type: 3}
   m_Name: ChaosProjectileSettings
   m_EditorClassIdentifier: Assembly-CSharp::Projectiles.ProjectileSpawnSettings
-  minSpawnTime: 0.2
+  minSpawnTime: 0.75
   maxSpawnTime: 1
   projectilePrefabs:
+  - {fileID: 677729202746407809, guid: c0dbaf1dc6d1e8e4cac651ea38dd62a1, type: 3}
   - {fileID: -1969729006545046275, guid: 4687d0cf4fc40c24d82d245631325cc5, type: 3}
   - {fileID: 825178655070580351, guid: c23ba412bf027074f848b62c755fcb29, type: 3}
-  - {fileID: 677729202746407809, guid: c0dbaf1dc6d1e8e4cac651ea38dd62a1, type: 3}

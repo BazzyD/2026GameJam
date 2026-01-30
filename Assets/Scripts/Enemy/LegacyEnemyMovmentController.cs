@@ -132,11 +132,12 @@ public class LegacyEnemyMovmentController : MonoBehaviour
 
     private void HandleDirection()
     {
-        if(direction == 0.0f)
-        return;
+        if (direction == 0.0f)
+        {
+            return;
+        }
 
         spriteRenderer.flipX = direction > 0;
-        return;
     }
 
     private void OnDrawGizmos()
