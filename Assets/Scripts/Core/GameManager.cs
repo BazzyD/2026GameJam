@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,30 +12,17 @@ public enum GameState
     GameOver = 5
 }
 
-/// <summary>
-/// Jam-friendly GameManager: method-driven, reference-based (no events).
-/// Owns high-level flow: start game, start level, end level, advance/retry, pause/resume.
-/// </summary>
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    [Header("Flow")]
-    [SerializeField] private int menuSceneBuildIndex = 0;
-    [SerializeField] private int firstGameplayBuildIndex = 1;
-    [SerializeField] private bool startInMenu = true;
-
     public GameState State { get; private set; } = GameState.None;
-    public int CurrentLevelBuildIndex { get; private set; }
-
-    public LevelRunner CurrentLevelRunner { get; private set; }
+    private ChaosSystem chaosSystem;
+    public bool IsChaos { get; private set; } = false;
+    public static event Action<bool> OnStateChanged;
+    public static event Action OnBadHit;
+    public static event Action OnGoodHit;
     public LevelStats LastLevelStats { get; private set; }
-
-    private bool _gameStarted;
-
-    // =========================================================
-    // Unity lifecycle
-    // =========================================================
 
     private void Awake()
     {
@@ -46,96 +34,41 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
-        CurrentLevelBuildIndex = menuSceneBuildIndex;
-
-        SceneManager.sceneLoaded += HandleSceneLoaded;
-
-        _gameStarted = !startInMenu;
-        SetState(_gameStarted ? GameState.None : GameState.InMenu);
+        chaosSystem = new ChaosSystem();
+        SetState(GameState.InMenu);
     }
-
-    private void OnDestroy()
+    private void Update()
     {
-        if (Instance == this)
-            SceneManager.sceneLoaded -= HandleSceneLoaded;
-    }
+        if (State != GameState.Playing)
+            return;
 
-    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        // Avoid "stuck paused" bugs
-        Time.timeScale = 1f;
-
-        CurrentLevelRunner = null;
-
-        // Stay in menu mode until StartGame() is called
-        if (!_gameStarted && startInMenu)
-            SetState(GameState.InMenu);
-        else
-            SetState(GameState.None);
-    }
-
-    // =========================================================
-    // Level runner registration
-    // =========================================================
-
-    public void RegisterLevelRunner(LevelRunner runner)
-    {
-        CurrentLevelRunner = runner;
-
-        if (_gameStarted)
+        chaosSystem.Update(Time.deltaTime);
+        if(IsChaos != chaosSystem.IsInChaosMode())
         {
-            SetState(GameState.Playing);
-            CurrentLevelRunner.StartLevel();
-        }
-        else
-        {
-            SetState(GameState.InMenu);
+            IsChaos = chaosSystem.IsInChaosMode();
+            OnStateChanged?.Invoke(IsChaos);
         }
     }
-
-    // =========================================================
-    // Game flow
-    // =========================================================
 
     public void StartGame()
     {
-        if (_gameStarted)
-            return;
-
-        _gameStarted = true;
+        SetState(GameState.Playing);
         Time.timeScale = 1f;
-
-        // If gameplay scene already loaded
-        if (CurrentLevelRunner != null)
-        {
-            SetState(GameState.Playing);
-            CurrentLevelRunner.StartLevel();
-            return;
-        }
-
-        // Otherwise load first gameplay level
-        CurrentLevelBuildIndex = firstGameplayBuildIndex;
-        LoadLevelByBuildIndex(CurrentLevelBuildIndex);
     }
 
-    public void LevelComplete(LevelStats stats)
+    public void LevelComplete()
     {
         Time.timeScale = 0f;
-        LastLevelStats = stats;
+        //LastLevelStats = stats;
         SetState(GameState.LevelComplete);
     }
 
-    public void GameOver(LevelStats stats)
+    public void GameOver()
     {
         Time.timeScale = 0f;
-        LastLevelStats = stats;
+        //LastLevelStats = stats;
         SetState(GameState.GameOver);
     }
-
-    // =========================================================
-    // Pause
-    // =========================================================
 
     public void TogglePause()
     {
@@ -150,9 +83,6 @@ public class GameManager : MonoBehaviour
 
         SetState(GameState.Paused);
         Time.timeScale = 0f;
-
-        if (CurrentLevelRunner != null)
-            CurrentLevelRunner.OnPaused();
     }
 
     public void Resume()
@@ -162,54 +92,26 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 1f;
         SetState(GameState.Playing);
-
-        if (CurrentLevelRunner != null)
-            CurrentLevelRunner.OnResumed();
-    }
-
-    // =========================================================
-    // Scene transitions
-    // =========================================================
-
-    public void AdvanceToNextLevel()
-    {
-        Time.timeScale = 1f;
-
-        if (!_gameStarted)
-            _gameStarted = true;
-
-        CurrentLevelBuildIndex++;
-
-        if (CurrentLevelBuildIndex >= SceneManager.sceneCountInBuildSettings)
-            CurrentLevelBuildIndex = SceneManager.GetActiveScene().buildIndex;
-
-        LoadLevelByBuildIndex(CurrentLevelBuildIndex);
     }
 
     public void RetryLevel()
     {
         Time.timeScale = 1f;
-
-        if (!_gameStarted)
-            _gameStarted = true;
-
-        LoadLevelByBuildIndex(SceneManager.GetActiveScene().buildIndex);
+    
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
-    public void LoadLevelByBuildIndex(int buildIndex)
-    {
-        Time.timeScale = 1f;
-        SetState(GameState.None);
-        SceneManager.LoadScene(buildIndex);
-    }
-
-    // =========================================================
-    // Internal
-    // =========================================================
-
-    private void SetState(GameState newState)
+    public void SetState(GameState newState)
     {
         State = newState;
+    }
+
+    public void GoodHit()
+    {
+        OnGoodHit?.Invoke();
+    }
+    public void BadHit()
+    {
+        OnBadHit?.Invoke();
     }
 }
 
