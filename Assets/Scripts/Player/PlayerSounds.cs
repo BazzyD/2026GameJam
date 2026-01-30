@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerSounds : MonoBehaviour
@@ -10,6 +11,12 @@ public class PlayerSounds : MonoBehaviour
     {
         GameManager.OnGoodHit += PlayGoodHitSound;
         GameManager.OnBadHit += PlayBadHitSound;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.OnGoodHit -= PlayGoodHitSound;
+        GameManager.OnBadHit -= PlayBadHitSound;
     }
 
     private void PlayGoodHitSound(int unused)
