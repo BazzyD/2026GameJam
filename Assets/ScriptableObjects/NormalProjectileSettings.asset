@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1644c5acad54a8b90849df1e175a49a, type: 3}
   m_Name: NormalProjectileSettings
   m_EditorClassIdentifier: Assembly-CSharp::Projectiles.ProjectileSpawnSettings
-  minSpawnTime: 0.2
-  maxSpawnTime: 1
+  minSpawnTime: 3
+  maxSpawnTime: 4
   projectilePrefabs:
   - {fileID: 4818825821475232172, guid: b2f5b7c133b91a04eae091a35672e9a0, type: 3}

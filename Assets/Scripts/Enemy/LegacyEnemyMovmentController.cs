@@ -85,13 +85,13 @@ public class LegacyEnemyMovmentController : MonoBehaviour
             stateTimer -= Time.deltaTime;
             if (stateTimer <= 0)
             {
-                ChangeDirection("Timer Passed");
+                ChangeDirection();
             }
 
             // 2. Obstacle/Ledge detection
             if (IsHittingWall())
             {
-                ChangeDirection("hit wall");
+                ChangeDirection();
             }
         }
         else if (currentState == EnemyState.Idle)
@@ -103,10 +103,9 @@ public class LegacyEnemyMovmentController : MonoBehaviour
 
 
 
-    private void ChangeDirection(string reason)
+    private void ChangeDirection()
     {
         direction = (direction == 0) ? 1 : direction * -1;
-        Debug.Log($"Enemy turned because: {reason}");
 
         stateTimer = Random.Range(wanderTime * 0.5f, wanderTime * 1.5f); // Randomize next flip
     }
