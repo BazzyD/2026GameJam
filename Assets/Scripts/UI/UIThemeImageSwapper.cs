@@ -11,7 +11,7 @@ namespace UI
         [SerializeField] private Sprite normalSprite;
         [SerializeField] private Sprite chaosSprite;
 
-        void Start()
+        private void Start()
         {
             GameManager.OnStateChanged += ChangeTheme;
         }

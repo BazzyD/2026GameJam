@@ -10,7 +10,7 @@ public class UIThemeTextSwapper : MonoBehaviour
     [SerializeField] private Material normalMaterialPreset;
     [SerializeField] private Material chaosMaterialPreset;
 
-    void Start()
+    private void Start()
     {
         GameManager.OnStateChanged += ChangeTheme;
     }
