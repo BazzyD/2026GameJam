@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,9 +15,18 @@ public class EnvironmentManager : MonoBehaviour
     [Header("Chromatic Aberration Jitter")]
     [SerializeField, Range(0f, 1f)] private float chromaMax = 0.5f;
     [SerializeField] private float jitterRate = 35f;
-    [SerializeField] private float settleToZeroDuration = 0.15f;      
+    [SerializeField] private float settleToZeroDuration = 0.15f;
 
+    [Header("Film Grain")]
+    [SerializeField] private float grainDuration;
+    
+    [Header("Vignette")]
+    [SerializeField] private float vignetteMaxIntensity = 0.5f;
+    [SerializeField] private float vignettePulseDuration = 1f;
+    
     private ChromaticAberration _chroma;
+    private Vignette vignette;
+    private FilmGrain filmGrain;
     private Coroutine _chromaJitterCo;
 
     private void Awake()
@@ -51,7 +59,6 @@ public class EnvironmentManager : MonoBehaviour
         ApplyMode(mode);
     }
 
-
     private void ApplyMode(ChaosState mode)
     {
         for (int i = 0; i < envObjects.Count; i++)
@@ -61,12 +68,24 @@ public class EnvironmentManager : MonoBehaviour
         }
 
         if (mode == ChaosState.NormalToChaos)
-            StartChromaticJitter();
+            StartTransitionEffects();
         else
-            StopChromaticJitterAndSettle();
+            StopTransitionEffects();
     }
 
+    private void StartTransitionEffects()
+    {
+        StartChromaticJitter();
 
+    }
+
+    private void StopTransitionEffects()
+    {
+        StopChromaticJitterAndSettle();
+
+    }
+    
+    #region Chromatic Aberration
     private void CacheChromaticAberration()
     {
         _chroma = null;
@@ -142,4 +161,13 @@ public class EnvironmentManager : MonoBehaviour
 
         _chroma.intensity.value = 0f;
     }
+    #endregion
+    
+    #region Vignette
+
+    private void StartVignetteFlares()
+    {
+        StartCoroutine()
+    }
+    #endregion
 }
