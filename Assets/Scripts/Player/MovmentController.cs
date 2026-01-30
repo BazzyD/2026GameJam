@@ -35,12 +35,20 @@ public class MovmentController : MonoBehaviour
     private void SubscribeToModeEvents()
     {
         GameManager.OnStateChanged += StateChanged;
+        GameManager.OnBadHit += GetHit;
     }
     private void StateChanged(bool isChaos)
     {
         if (animator != null)
         {
             animator.SetBool("IsChaos", isChaos);
+        }
+    }
+    private void GetHit()
+    {
+        if (animator != null)
+        {
+            animator.SetTrigger("Hurt");
         }
     }
     // Called automatically by PlayerInput "Send Messages"
