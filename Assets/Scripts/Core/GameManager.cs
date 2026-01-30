@@ -8,8 +8,7 @@ public enum GameState
     InMenu = 1,      // boot / menu state
     Playing = 2,
     Paused = 3,
-    LevelComplete = 4,
-    GameOver = 5
+    GameOver = 4
 }
 
 public class GameManager : MonoBehaviour
@@ -17,7 +16,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     public GameState State { get; private set; } = GameState.None;
-    private ChaosSystem chaosSystem;
+    [SerializeField] private ChaosSystem chaosSystem = new ChaosSystem();
     public bool IsChaos { get; private set; } = false;
     public static event Action<bool> OnStateChanged;
     public static event Action OnBadHit;
@@ -34,7 +33,6 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        chaosSystem = new ChaosSystem();
         SetState(GameState.InMenu);
     }
     private void Update()
@@ -53,15 +51,14 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         SetState(GameState.Playing);
+        chaosSystem.Initialize();
+
+        IsChaos = chaosSystem.IsInChaosMode();
+        OnStateChanged?.Invoke(IsChaos);
+
         Time.timeScale = 1f;
     }
 
-    public void LevelComplete()
-    {
-        Time.timeScale = 0f;
-        //LastLevelStats = stats;
-        SetState(GameState.LevelComplete);
-    }
 
     public void GameOver()
     {
@@ -96,9 +93,9 @@ public class GameManager : MonoBehaviour
 
     public void RetryLevel()
     {
-        Time.timeScale = 1f;
-    
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        //since we decided on one infinite level, we just start the game again'
+        // its in a separate method in case we do have some other logic for retry later
+        StartGame();
     }
     public void SetState(GameState newState)
     {
