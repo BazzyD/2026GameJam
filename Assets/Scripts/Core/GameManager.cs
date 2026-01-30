@@ -16,7 +16,6 @@ public struct GameplayStats
 {
     // Current run
     public float elapsedTimeSeconds;
-    public int currentScore;
     public int maxScoreThisRun;
 
     // Best run (persisted)
@@ -25,7 +24,7 @@ public struct GameplayStats
 
     public override string ToString()
     {
-        return $"Run: t={elapsedTimeSeconds:0.00}s score={currentScore} max={maxScoreThisRun} | " +
+        return $"Run: t={elapsedTimeSeconds:0.00}s max={maxScoreThisRun} | " +
                $"Best: t={bestSurvivalTimeSeconds:0.00}s max={bestRunMaxScore}";
     }
 }
@@ -199,12 +198,12 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public GameplayStats GetCurrentGameplayStats()
     {
+        
         float elapsed = GetCurrentRunElapsedSeconds();
 
         return new GameplayStats
         {
             elapsedTimeSeconds = elapsed,
-            currentScore = score,
             maxScoreThisRun = maxScoreThisRun,
             bestSurvivalTimeSeconds = bestSurvivalTimeSeconds,
             bestRunMaxScore = bestRunMaxScore
@@ -220,7 +219,6 @@ public class GameManager : MonoBehaviour
         return new GameplayStats
         {
             elapsedTimeSeconds = 0f,
-            currentScore = 0,
             maxScoreThisRun = 0,
             bestSurvivalTimeSeconds = bestSurvivalTimeSeconds,
             bestRunMaxScore = bestRunMaxScore
