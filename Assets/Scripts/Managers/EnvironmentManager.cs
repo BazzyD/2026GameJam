@@ -12,22 +12,25 @@ public class EnvironmentManager : MonoBehaviour
 
     [SerializeField] private Volume globalVolume;
 
-    [Header("Chromatic Aberration Jitter")]
-    [SerializeField, Range(0f, 1f)] private float chromaMax = 0.5f;
+    [Header("Chromatic Aberration Jitter")] [SerializeField, Range(0f, 1f)]
+    private float chromaMax = 0.5f;
+
     [SerializeField] private float jitterRate = 35f;
     [SerializeField] private float settleToZeroDuration = 0.15f;
 
-    [Header("Film Grain")]
-    [SerializeField] private float grainDuration;
-    
-    [Header("Vignette")]
-    [SerializeField] private float vignetteMaxIntensity = 0.5f;
+    [Header("Film Grain")] [SerializeField]
+    private float filmGrainIntensifyDuration = 1.5f;
+
+    [Header("Vignette")] [SerializeField] private float vignetteMaxIntensity = 0.5f;
     [SerializeField] private float vignettePulseDuration = 1f;
-    
+
     private ChromaticAberration _chroma;
     private Vignette vignette;
     private FilmGrain filmGrain;
+
     private Coroutine _chromaJitterCo;
+    private Coroutine _filmGrainIntensity;
+    private Coroutine _vignetteFlares;
 
     private void Awake()
     {
@@ -37,6 +40,8 @@ public class EnvironmentManager : MonoBehaviour
             FindObjectsSortMode.None));
 
         CacheChromaticAberration();
+        globalVolume.profile.TryGet(out vignette);
+        globalVolume.profile.TryGet(out filmGrain);
     }
 
     private void Start()
@@ -76,16 +81,19 @@ public class EnvironmentManager : MonoBehaviour
     private void StartTransitionEffects()
     {
         StartChromaticJitter();
-
+        StartFilmGrain();
+        StartVignetteFlares();
     }
 
     private void StopTransitionEffects()
     {
         StopChromaticJitterAndSettle();
-
+        StopFilmGrain();
+        StopVignetteFlares();
     }
-    
+
     #region Chromatic Aberration
+
     private void CacheChromaticAberration()
     {
         _chroma = null;
@@ -161,13 +169,84 @@ public class EnvironmentManager : MonoBehaviour
 
         _chroma.intensity.value = 0f;
     }
+
     #endregion
-    
+
+    #region FilmGrain
+
+    private void StartFilmGrain()
+    {
+        if (filmGrain == null)
+        {
+            return;
+        }
+
+        _filmGrainIntensity = StartCoroutine(FilmGrainIntensify());
+    }
+
+    private void StopFilmGrain()
+    {
+        if (filmGrain == null || _filmGrainIntensity == null)
+        {
+            return;
+        }
+        filmGrain.intensity.value = 0f;
+        StopCoroutine(_filmGrainIntensity);
+    }
+
+    private IEnumerator FilmGrainIntensify()
+    {
+        float timer = 0;
+        while (timer < filmGrainIntensifyDuration)
+        {
+            timer += Time.deltaTime;
+            filmGrain.intensity.value = timer / filmGrainIntensifyDuration;
+            yield return null;
+        }
+    }
+
+    #endregion
+
     #region Vignette
 
     private void StartVignetteFlares()
     {
-        StartCoroutine()
+        if (vignette == null)
+        {
+            return;
+        }
+
+        _vignetteFlares = StartCoroutine(VignetteFlares());
     }
+
+    private void StopVignetteFlares()
+    {
+        if (vignette == null || _vignetteFlares == null)
+        {
+            return;
+        }
+        
+        vignette.intensity.value = 0f;
+        StopCoroutine(_vignetteFlares);
+    }
+
+    private IEnumerator VignetteFlares()
+    {
+        float time = 0;
+        while (true)
+        {
+            // Normalize time so 1.0 = one full pulse
+            time += Time.deltaTime / vignettePulseDuration;
+
+            // PingPong gives us 0 → 1 → 0
+            float t = Mathf.PingPong(time, 1f);
+
+            vignette.intensity.value =
+                Mathf.Lerp(0f, vignetteMaxIntensity, t);
+
+            yield return null;
+        }
+    }
+
     #endregion
 }

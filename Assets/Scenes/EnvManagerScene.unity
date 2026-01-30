@@ -1145,6 +1145,9 @@ MonoBehaviour:
   chromaMax: 0.6
   jitterRate: 35
   settleToZeroDuration: 0.15
+  filmGrainIntensifyDuration: 1.5
+  vignetteMaxIntensity: 0.5
+  vignettePulseDuration: 0.33
 --- !u!4 &2132627706
 Transform:
   m_ObjectHideFlags: 0
