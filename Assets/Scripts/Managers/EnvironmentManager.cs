@@ -5,12 +5,6 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-public enum ChaosMode
-{
-    Normal = 0,
-    NormalToChaos = 1,
-    Chaos = 2
-}
 
 public class EnvironmentManager : MonoBehaviour
 {
@@ -20,7 +14,7 @@ public class EnvironmentManager : MonoBehaviour
     [SerializeField] private Volume globalVolume;
 
     [Header("Chromatic Aberration Jitter")]
-    [SerializeField, Range(0f, 1f)] private float chromaMax = 0.6f;
+    [SerializeField, Range(0f, 1f)] private float chromaMax = 0.5f;
     [SerializeField] private float jitterRate = 35f;
     [SerializeField] private float settleToZeroDuration = 0.15f;
     [SerializeField] private bool useUnscaledTime = false;        
@@ -40,7 +34,7 @@ public class EnvironmentManager : MonoBehaviour
 
     private void Start()
     {
-        ApplyMode(ChaosMode.Normal);
+        ApplyMode(ChaosState.Normal);
     }
 
     private void OnEnable()
@@ -53,21 +47,21 @@ public class EnvironmentManager : MonoBehaviour
         GameManager.OnStateChanged -= OnModeChanged;
     }
 
-    private void OnModeChanged(ChaosMode mode)
+    private void OnModeChanged(ChaosState mode)
     {
         ApplyMode(mode);
     }
 
 
-    private void ApplyMode(ChaosMode mode)
+    private void ApplyMode(ChaosState mode)
     {
         for (int i = 0; i < envObjects.Count; i++)
         {
             if (envObjects[i] != null)
-                envObjects[i].ApplyMode(mode == ChaosMode.Chaos);
+                envObjects[i].ApplyMode(mode);
         }
 
-        if (mode == ChaosMode.NormalToChaos)
+        if (mode == ChaosState.NormalToChaos)
             StartChromaticJitter();
         else
             StopChromaticJitterAndSettle();
