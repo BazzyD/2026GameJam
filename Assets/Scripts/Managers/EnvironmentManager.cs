@@ -24,8 +24,10 @@ public class EnvironmentManager : MonoBehaviour
     private void Start()
     {
         // Apply initial state once (in case we start in menu/normal)
-        bool isChaos = (GameManager.Instance != null) && GameManager.Instance.IsChaos;
-        Apply(isChaos);
+        if (GameManager.Instance != null)
+        {
+            Apply(GameManager.Instance.CurrentChaosState);
+        }
     }
 
     private void OnEnable()
@@ -38,18 +40,18 @@ public class EnvironmentManager : MonoBehaviour
         GameManager.OnStateChanged -= OnChaosChanged;
     }
 
-    private void OnChaosChanged(bool isChaos)
+    private void OnChaosChanged(ChaosState chaosState)
     {
-        Apply(isChaos);
+        Apply(chaosState);
 
     }
 
-    public void Apply(bool isChaos)
+    public void Apply(ChaosState chaosState)
     {
         for (int i = 0; i < envObjects.Count; i++)
         {
             if (envObjects[i] != null)
-                envObjects[i].ApplyMode(isChaos);
+                envObjects[i].ApplyMode(chaosState);
         }
 
         //for (int i = 0; i < lights.Count; i++)

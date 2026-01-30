@@ -26,13 +26,14 @@ namespace Managers
             transitionDelay = new (transitionAudioSource.clip.length);
         }
  
-        private void StateChanged(bool isChaos)
+        private void StateChanged(ChaosState chaosState)
         {
-            if (isChaos)
+            if (chaosState == ChaosState.NormalToChaos)
             {
                 SwitchToChaosMode();
+                return;
             }
-            else
+            if(chaosState == ChaosState.Normal)
             {
                 SwitchToNormalMode();
             }

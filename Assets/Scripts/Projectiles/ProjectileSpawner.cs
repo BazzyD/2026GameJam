@@ -45,11 +45,10 @@ public class ProjectileSpawner : MonoBehaviour
         RandomizeNextSpawnTime();
     }
 
-    private void OnStateChange(bool isChaos)
+    private void OnStateChange(ChaosState chaosState)
     {
-        isChaosState = isChaos;
-        currentSpawnSettings = isChaos ? chaosSpawnSettings : normalSpawnSettings;
-        if (isChaos == false)
+        currentSpawnSettings = chaosState == ChaosState.Chaos ? chaosSpawnSettings : normalSpawnSettings;
+        if (chaosState !=  ChaosState.Chaos)
         {
             return;
         }

@@ -37,11 +37,11 @@ public class MovmentController : MonoBehaviour
         GameManager.OnStateChanged += StateChanged;
         GameManager.OnBadHit += GetHit;
     }
-    private void StateChanged(bool isChaos)
+    private void StateChanged(ChaosState chaosState)
     {
         if (animator != null)
         {
-            animator.SetBool("IsChaos", isChaos);
+            animator.SetBool("IsChaos", chaosState == ChaosState.Chaos);
         }
     }
     private void GetHit()
@@ -80,18 +80,18 @@ public class MovmentController : MonoBehaviour
         
         bool isMoving = Mathf.Abs(moveInput) > 0.01f;
         animator.SetBool("IsMoving", isMoving);
-        animator.SetBool("IsChaos", GameManager.Instance.IsChaos);
+        animator.SetBool("IsChaos", GameManager.Instance.CurrentChaosState == ChaosState.Chaos);
         
         
     }
 
     private void HandleDirection()
     {
-        if(moveInput == 0)
-        return;
+        if (moveInput == 0)
+        {
+            return;
+        }
 
         spriteRenderer.flipX = moveInput > 0;
-        return;
-
     }
 }

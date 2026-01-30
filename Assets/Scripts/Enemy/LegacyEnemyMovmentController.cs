@@ -29,7 +29,6 @@ public class LegacyEnemyMovmentController : MonoBehaviour
     
     private float direction;
     private float stateTimer;
-    private bool _isChaos = false;
 
     // We can use your Enum to control logic later
     public EnemyState currentState = EnemyState.NormalWalking;
@@ -56,12 +55,11 @@ public class LegacyEnemyMovmentController : MonoBehaviour
     {
         GameManager.OnStateChanged += StateChanged;
     }
-    private void StateChanged(bool isChaos)
+    private void StateChanged(ChaosState chaosState)
     {
-        _isChaos = isChaos;
         if (animator != null)
         {
-            animator.SetBool("IsChaos", _isChaos);
+            animator.SetBool("IsChaos", chaosState == ChaosState.Chaos);
         }
     }
     private void Update()

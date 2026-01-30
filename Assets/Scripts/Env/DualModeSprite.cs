@@ -15,9 +15,9 @@ public class DualModeSprite : MonoBehaviour
         _sr = GetComponent<SpriteRenderer>();
     }
 
-    public void ApplyMode(bool isChaosMode)
+    public void ApplyMode(ChaosState chaosState)
     {
         if (_sr == null) _sr = GetComponent<SpriteRenderer>();
-        _sr.sprite = isChaosMode ? chaosSprite : normalSprite;
+        _sr.sprite = chaosState == ChaosState.Chaos ? chaosSprite : normalSprite;
     }
 }

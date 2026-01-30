@@ -11,17 +11,23 @@ public enum GameState
     GameOver = 4
 }
 
+
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
     public GameState State { get; private set; } = GameState.None;
     [SerializeField] private ChaosSystem chaosSystem = new ChaosSystem();
-    public bool IsChaos { get; private set; } = false;
-    public static event Action<bool> OnStateChanged;
+
+    public static event Action<ChaosState> OnStateChanged;
     public static event Action<GameState> OnGameStateChanged;
     public static event Action OnBadHit;
     public static event Action OnGoodHit;
+
+    public ChaosState CurrentChaosState => chaosSystem.CurrentChaosState;
+    private ChaosState lastChaosState;
+    
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -40,10 +46,10 @@ public class GameManager : MonoBehaviour
             return;
 
         chaosSystem.Update(Time.deltaTime);
-        if(IsChaos != chaosSystem.IsInChaosMode())
+        if(lastChaosState != chaosSystem.CurrentChaosState)
         {
-            IsChaos = chaosSystem.IsInChaosMode();
-            OnStateChanged?.Invoke(IsChaos);
+            lastChaosState = chaosSystem.CurrentChaosState;
+            OnStateChanged?.Invoke(lastChaosState);
         }
     }
 
@@ -52,8 +58,8 @@ public class GameManager : MonoBehaviour
         SetState(GameState.Playing);
         chaosSystem.Initialize();
 
-        IsChaos = chaosSystem.IsInChaosMode();
-        OnStateChanged?.Invoke(IsChaos);
+        lastChaosState = chaosSystem.CurrentChaosState;
+        OnStateChanged?.Invoke(lastChaosState);
 
         Time.timeScale = 1f;
     }

@@ -8,7 +8,8 @@ public class ChaosSystem
     [Header("Durations (seconds) - starting ranges")]
     [SerializeField] private float maxNormalDuration = 20f;
     [SerializeField] private float maxChaosDuration = 14f;
-
+    [SerializeField] private float transitionDuration = 3.5f;
+    
     [Tooltip("Random range is (max * 0.5 .. max).")]
     [SerializeField] private float minDurationMultiplier = 0.5f;
 
@@ -23,9 +24,12 @@ public class ChaosSystem
     [SerializeField] private float normalMaxMinClamp = 6f;   
     [SerializeField] private float chaosMaxMaxClamp = 22f;   
 
+    public ChaosState CurrentChaosState => currentChaosState;
+    
     private float normalTimer;
+    private float normalToChaosTimer;
     private float chaosTimer;
-    private bool isInChaosMode;
+    private ChaosState currentChaosState;
 
 
     private float currentMaxNormal;
@@ -36,8 +40,9 @@ public class ChaosSystem
         currentMaxNormal = maxNormalDuration;
         currentMaxChaos = maxChaosDuration;
 
-        isInChaosMode = false;
+        currentChaosState = ChaosState.Normal;
 
+        normalToChaosTimer = transitionDuration;
         normalTimer = UnityEngine.Random.Range(
             currentMaxNormal * minDurationMultiplier,
             currentMaxNormal
@@ -50,23 +55,36 @@ public class ChaosSystem
     }
     public void Update(float deltaTime)
     {
-        if (isInChaosMode)
+        if (currentChaosState == ChaosState.Chaos)
         {
             chaosTimer -= deltaTime;
             if (chaosTimer <= 0f)
                 ExitChaosMode();
         }
-        else
+        else if (currentChaosState == ChaosState.Normal)
         {
             normalTimer -= deltaTime;
             if (normalTimer <= 0f)
+                EnterTransitionToChaosMode();
+        }
+        else
+        {
+            normalToChaosTimer -= deltaTime;
+            if (normalToChaosTimer <= 0f)
+            {
+                normalToChaosTimer = transitionDuration;
                 EnterChaosMode();
+            }
         }
     }
 
+    private void EnterTransitionToChaosMode()
+    {
+        currentChaosState = ChaosState.NormalToChaos;
+    }
     private void EnterChaosMode()
     {
-        isInChaosMode = true;
+        currentChaosState = ChaosState.Chaos;
 
         ApplyDifficultyRampOnSwitch();
 
@@ -75,7 +93,7 @@ public class ChaosSystem
 
     private void ExitChaosMode()
     {
-        isInChaosMode = false;
+        currentChaosState = ChaosState.Normal;
 
         ApplyDifficultyRampOnSwitch();
 
@@ -89,10 +107,5 @@ public class ChaosSystem
 
         // Chaos lasts longer over time
         currentMaxChaos = Mathf.Min(chaosMaxMaxClamp, currentMaxChaos + chaosMaxGrowPerSwitch);
-    }
-
-    public bool IsInChaosMode()
-    {
-        return isInChaosMode;
     }
 }
