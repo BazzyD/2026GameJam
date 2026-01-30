@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5823762955687478388}
   - component: {fileID: 6742826308146017082}
-  - component: {fileID: 3753665080057545044}
   - component: {fileID: 677729202746407809}
+  - component: {fileID: 1181405073984558471}
   m_Layer: 0
   m_Name: SnakeProjectile
   m_TagString: Untagged
@@ -93,8 +93,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!68 &3753665080057545044
-EdgeCollider2D:
+--- !u!114 &677729202746407809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145288085841774235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25286de4725647d5826d75e9dc72ecf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Projectiles.BadProjectileSnake
+  speed: 35
+  timeToSelfDestruct: 5
+  horizontalAmplitude: 15
+  horizontalFrequency: 3
+--- !u!61 &1181405073984558471
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -128,32 +144,14 @@ EdgeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 9.7, y: 8.28}
+    newSize: {x: 1, y: 0.8828125}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 9.7, y: 8.28}
   m_EdgeRadius: 0
-  m_Points:
-  - {x: -0.26963735, y: -0.42407632}
-  - {x: -0.50132954, y: 0.0010806322}
-  - {x: -0.2598447, y: 0.4509157}
-  - {x: 0.27351505, y: 0.44738376}
-  - {x: 0.5141056, y: 0.015890598}
-  - {x: 0.2687971, y: -0.43770278}
-  - {x: -0.25914896, y: -0.4450184}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
---- !u!114 &677729202746407809
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1145288085841774235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25286de4725647d5826d75e9dc72ecf6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectiles.BadProjectileSnake
-  speed: 35
-  timeToSelfDestruct: 5
-  horizontalAmplitude: 15
-  horizontalFrequency: 3

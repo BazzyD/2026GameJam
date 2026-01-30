@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5999013902415508983}
   - component: {fileID: 36418080371422984}
   - component: {fileID: 4818825821475232172}
-  - component: {fileID: -596549299562080206}
+  - component: {fileID: 1512871079135517960}
   m_Layer: 0
   m_Name: GoodProjectile
   m_TagString: Untagged
@@ -107,8 +107,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GoodProjectile
   speed: 20
   timeToSelfDestruct: 5
---- !u!68 &-596549299562080206
-EdgeCollider2D:
+--- !u!61 &1512871079135517960
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -142,16 +142,14 @@ EdgeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 9.7, y: 8.28}
+    newSize: {x: 1, y: 0.8828125}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 9.7, y: 8.28}
   m_EdgeRadius: 0
-  m_Points:
-  - {x: 0.2434423, y: -0.46072483}
-  - {x: -0.24524629, y: -0.4419266}
-  - {x: -0.51701856, y: -0.020258307}
-  - {x: -0.2553873, y: 0.4450183}
-  - {x: 0.2675618, y: 0.44492495}
-  - {x: 0.5067767, y: -0.0041131973}
-  - {x: 0.24346018, y: -0.45025396}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
