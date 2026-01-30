@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -6,11 +5,16 @@ namespace Managers
 {
     public class SoundManager : MonoBehaviour
     {
-        [Header("Audio Sources")]
+        [Header("Menu Audio")] 
+        [SerializeField] private AudioSource menusAudioSource;
+        [SerializeField] private AudioClip mainMenuAudio;
+        [SerializeField] private AudioClip gameOverAudio;
+            
+        [Header("Gameplay Audio")]
         [SerializeField] private AudioSource backgroundNormalMusicSource;
         [SerializeField] private AudioSource backgroundChaoticMusicSource;
         [SerializeField] private AudioSource transitionAudioSource;
-
+        
         [SerializeField] private float normalFadeoutDuration;
         [SerializeField] private float transitionDelayLength;
         private WaitForSeconds transitionDelay;
@@ -18,9 +22,7 @@ namespace Managers
         private void Start()
         {
             SubscribeToModeEvents();
-            backgroundNormalMusicSource.Play();
-            backgroundChaoticMusicSource.Play();
-            backgroundChaoticMusicSource.Pause();
+            OnGameStateChanged(GameState.InMenu);
             transitionDelay = new (transitionAudioSource.clip.length);
         }
  
@@ -36,10 +38,45 @@ namespace Managers
             }
         }
 
-        
+        private void OnGameStateChanged(GameState newState)
+        {
+            switch (newState)
+            {
+                case GameState.Playing:
+                {
+                    menusAudioSource.Stop();
+                    backgroundNormalMusicSource.Play();
+                    backgroundChaoticMusicSource.Play();
+                    backgroundChaoticMusicSource.Pause();
+                    break;
+                }
+                case GameState.InMenu:
+                {
+                    menusAudioSource.clip = mainMenuAudio;
+                    menusAudioSource.Play();
+                    backgroundNormalMusicSource.Stop();
+                    backgroundChaoticMusicSource.Stop();
+                    break;
+                }
+                case GameState.GameOver:
+                {
+                    menusAudioSource.clip = gameOverAudio;
+                    menusAudioSource.Play();
+                    backgroundNormalMusicSource.Stop();
+                    backgroundChaoticMusicSource.Stop();
+                    break;
+                }
+            }
+        }
+
+        private void StartGameplayAudio()
+        {
+            
+        }
         private void SubscribeToModeEvents()
         {
             GameManager.OnStateChanged += StateChanged;
+            GameManager.OnGameStateChanged += OnGameStateChanged;
         }
         
         public void SwitchToChaosMode()
