@@ -11,10 +11,10 @@ public class EnvironmentManager : MonoBehaviour
     //private readonly List<DualModeLight> lights = new List<DualModeLight>();
 
     [SerializeField] private Volume globalVolume;
-
-    [Header("Chromatic Aberration Jitter")] [SerializeField, Range(0f, 1f)]
-    private float chromaMax = 0.5f;
-
+    
+    [Header("Chromatic Aberration Jitter")]
+    [SerializeField, Range(0f, 1f)] private float chromaMin = 0f;
+    [SerializeField, Range(0f, 1f)] private float chromaMax = 0.5f;
     [SerializeField] private float jitterRate = 35f;
     [SerializeField] private float settleToZeroDuration = 0.15f;
 
@@ -131,15 +131,17 @@ public class EnvironmentManager : MonoBehaviour
 
     private IEnumerator ChromaticJitterLoop()
     {
-        _chroma.intensity.value = 0f;
-
-        float step = 1f / Mathf.Max(1f, jitterRate);
+        if (_chroma == null) yield break;
 
         while (true)
         {
-            _chroma.intensity.value = UnityEngine.Random.Range(0f, chromaMax);
+            float wave01 = Mathf.PingPong(Time.time * jitterRate, 1f);
 
-            yield return new WaitForSeconds(step);
+            float eased = wave01 * wave01 * (3f - 2f * wave01);
+
+            _chroma.intensity.value = Mathf.Lerp(chromaMin, chromaMax, eased);
+
+            yield return null;
         }
     }
 

@@ -147,10 +147,21 @@ public class GameManager : MonoBehaviour
         SetState(GameState.Playing);
     }
 
-    public void RetryLevel()
+    public void Restart()
     {
-        // infinite level -> restart run logic
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        int buildIndex = SceneManager.GetActiveScene().buildIndex;
+
+        void OnLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.buildIndex != buildIndex) return;
+
+            SceneManager.sceneLoaded -= OnLoaded;
+            // only start the game when the scene is actually done loading
+            StartGame();
+        }
+
+        SceneManager.sceneLoaded += OnLoaded;
+        SceneManager.LoadScene(buildIndex);
     }
 
     public void SetState(GameState newState)

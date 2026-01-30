@@ -5,6 +5,8 @@ namespace Managers
 {
     public class SoundManager : MonoBehaviour
     {
+        public static SoundManager Instance { get; private set; }
+
         [Header("Menu Audio")] 
         [SerializeField] private AudioSource menusAudioSource;
         [SerializeField] private AudioClip mainMenuAudio;
@@ -18,7 +20,18 @@ namespace Managers
         [SerializeField] private float normalFadeoutDuration;
         [SerializeField] private float transitionDelayLength;
         private WaitForSeconds transitionDelay;
-        
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+
         private void Start()
         {
             SubscribeToModeEvents();
