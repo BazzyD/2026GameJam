@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Projectiles;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -23,14 +24,11 @@ public class ProjectileSpawner : MonoBehaviour
         chaosSpawnMinTime = chaosSpawnSettings.MinSpawnTime;
         chaosSpawnMaxTime = chaosSpawnSettings.MaxSpawnTime;
         RandomizeNextSpawnTime();
+        GameManager.OnStateChanged += OnStateChange;
     }
     
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            OnStateChange(!isChaosState);
-        }
         
         timer += Time.deltaTime;
         if (timer < nextSpawnTime)
@@ -47,7 +45,6 @@ public class ProjectileSpawner : MonoBehaviour
     {
         isChaosState = isChaos;
         currentSpawnSettings = isChaos ? chaosSpawnSettings : normalSpawnSettings;
-
         if (isChaos == false)
         {
             return;
@@ -61,9 +58,7 @@ public class ProjectileSpawner : MonoBehaviour
     }
     private void SpawnProjectile()
     {
-        ProjectileBase projectile = isChaosState
-            ? chaosSpawnSettings.GetRandomProjectile()
-            : normalSpawnSettings.GetRandomProjectile();
+        ProjectileBase projectile = currentSpawnSettings.GetRandomProjectile();
         Instantiate(projectile, transform.position, Quaternion.identity);
     }
 
