@@ -1,18 +1,11 @@
 using UnityEngine;
 using System.Collections;
 
-public enum EnemyState
-{
-    Idle,
-    NormalWalking,
-    NormalThrowing,
-    ChaosWalking,
-    ChaosThrowing
-}
+
 
 /// <summary>
 /// [CHANGED] Added: explicit mode enum that LevelRunner sets (Normal vs Chaos).
-/// This replaces any need to infer "isChaos" from GameManager or a bool.
+/// This replaces any need to infer "isChaos" from GameManager or a bool.WHY?????
 /// </summary>
 public enum LibrarianMode
 {
@@ -43,8 +36,6 @@ public class EnemyMovementController : MonoBehaviour
     [Header("Detection")]
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float wallDetectionDistance = 0.6f;
-    [SerializeField] private float floorDetectionDistance = 1.0f;
-    [SerializeField] private float rayOffset = 0.5f;
 
     // =========================
     // Combat / Throwing
@@ -76,7 +67,7 @@ public class EnemyMovementController : MonoBehaviour
     private LibrarianMode _mode = LibrarianMode.Normal;
     private ThrowSettings _settings;
 
-    // [CHANGED] Added: coroutine-driven throw loop (instead of Update timer).
+    // [CHANGED] Added: coroutine-driven throw loop (instead of Update timer). WHY?????
     private Coroutine _throwLoopCo;
 
     // [CHANGED] Removed per your request: _throwingEnabled bool.
@@ -85,6 +76,7 @@ public class EnemyMovementController : MonoBehaviour
 
     // [CHANGED] Renamed/repurposed: still prevents overlapping throw actions.
     private bool _isActionLocked;
+    private Vector3 baseScale;
 
     private void Awake()
     {
@@ -97,6 +89,7 @@ public class EnemyMovementController : MonoBehaviour
 
         direction = 1;
         stateTimer = wanderTime;
+        baseScale = transform.localScale;
 
     }
 
@@ -110,7 +103,7 @@ public class EnemyMovementController : MonoBehaviour
         HandleDirection();
 
         // [CHANGED] Removed: original throwTimer/timeBetweenThrows logic from Update.
-        // Throwing is now controlled by StartThrowing/StopThrowing (called by LevelRunner).
+        // Throwing is now controlled by StartThrowing/StopThrowing (called by LevelRunner). WHY?????
     }
 
     private void FixedUpdate()
@@ -129,7 +122,6 @@ public class EnemyMovementController : MonoBehaviour
             if (stateTimer <= 0) ChangeDirection("Timer Passed");
 
             if (IsHittingWall()) ChangeDirection("hit wall");
-            else if (IsAtLedge()) ChangeDirection("at ledge");
         }
 
         // [CHANGED] Removed: old "throwing transition logic" here.
@@ -150,18 +142,14 @@ public class EnemyMovementController : MonoBehaviour
         return hit.collider != null && hit.transform != transform;
     }
 
-    private bool IsAtLedge()
-    {
-        Vector2 rayOrigin = transform.position + new Vector3(direction * rayOffset, 0, 0);
-        RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, floorDetectionDistance, groundLayer);
-        return hit.collider == null;
-    }
+
 
     private void HandleAnimations()
     {
         if (animator == null) return;
         bool isMoving = Mathf.Abs(direction) > 0.01f;
         animator.SetBool("IsMoving", isMoving);
+        animator.SetBool("IsChaos", true);
     }
 
     private void HandleDirection()
@@ -169,7 +157,11 @@ public class EnemyMovementController : MonoBehaviour
         if (direction > 0) facingDirection = 1;
         else if (direction < 0) facingDirection = -1;
 
-        transform.localScale = new Vector3(facingDirection, 1f, 1f);
+        transform.localScale = new Vector3(
+        Mathf.Abs(baseScale.x) * facingDirection,
+        baseScale.y,
+        baseScale.z
+    );
     }
 
     // =========================================================
@@ -280,7 +272,7 @@ public class EnemyMovementController : MonoBehaviour
 
         yield return new WaitForSeconds(windupSeconds);
 
-        bool isChaos = (_mode == LibrarianMode.Chaos);
+        bool isChaos = _mode == LibrarianMode.Chaos;
 
         // [CHANGED] Added: chaos burst logic
         int count = 1;
@@ -310,7 +302,7 @@ public class EnemyMovementController : MonoBehaviour
     }
 
     /// <summary>
-    /// [CHANGED] Modified: chooses prefab based on isChaos (mode) instead of external bool or GameManager.
+    /// [CHANGED] Modified: chooses prefab based on isChaos (mode) instead of external bool or GameManager. WHY?????
     /// Still uses your ProjectileBase.Initialize(facingDirection) so it works with your existing projectiles.
     /// Speed is NOT forced here yet (you can add it later when ProjectileBase supports it).
     /// </summary>
@@ -324,20 +316,13 @@ public class EnemyMovementController : MonoBehaviour
         GameObject projObj = Instantiate(prefabToSpawn, throwPoint.position, Quaternion.identity);
 
         ProjectileBase projScript = projObj.GetComponent<ProjectileBase>();
-        if (projScript != null)
-            projScript.Initialize(facingDirection);
-
-        // [CHANGED] Note: when you update ProjectileBase to accept speed/settings,
-        // this is the place to pass _settings.speed.
+        projScript?.Initialize(facingDirection);
+        
     }
 
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
         Gizmos.DrawRay(transform.position, Vector2.right * direction * wallDetectionDistance);
-
-        Gizmos.color = Color.blue;
-        Vector2 ledgeOrigin = transform.position + new Vector3(direction * rayOffset, 0, 0);
-        Gizmos.DrawRay(ledgeOrigin, Vector2.down * floorDetectionDistance);
     }
 }

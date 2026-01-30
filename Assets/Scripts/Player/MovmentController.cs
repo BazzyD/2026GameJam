@@ -12,13 +12,14 @@ public class MovmentController : MonoBehaviour
     private Animator animator;
     
     private float moveInput;
-    private int facingDirection = 1;
+    private SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        
         // Physics Cleanup
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
@@ -27,7 +28,21 @@ public class MovmentController : MonoBehaviour
         // If it's a top-down view, set it to 0.
         rb.gravityScale = 1f; 
     }
-
+    private void Start()
+    {
+        SubscribeToModeEvents();
+    }
+    private void SubscribeToModeEvents()
+    {
+        GameManager.OnStateChanged += StateChanged;
+    }
+    private void StateChanged(bool isChaos)
+    {
+        if (animator != null)
+        {
+            animator.SetBool("IsChaos", isChaos);
+        }
+    }
     // Called automatically by PlayerInput "Send Messages"
     public void OnMove(InputValue value)
     {
@@ -57,14 +72,18 @@ public class MovmentController : MonoBehaviour
         
         bool isMoving = Mathf.Abs(moveInput) > 0.01f;
         animator.SetBool("IsMoving", isMoving);
+        animator.SetBool("IsChaos", GameManager.Instance.IsChaos);
+        
+        
     }
 
     private void HandleDirection()
     {
-        if (moveInput > 0) facingDirection = 1;
-        else if (moveInput < 0) facingDirection = -1;
+        if(moveInput == 0)
+        return;
 
-        // Flip the sprite by scaling the X axis
-        transform.localScale = new Vector3(facingDirection, 1f, 1f);
+        spriteRenderer.flipX = moveInput > 0;
+        return;
+
     }
 }
