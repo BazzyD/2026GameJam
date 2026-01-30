@@ -59,15 +59,13 @@ public class EnemyMovementController : MonoBehaviour
     [SerializeField] private float windupSeconds = 0.4f;
     [SerializeField] private float recoverySeconds = 0.4f;
 
-    [Header("Fallback (used only if LevelRunner never calls ApplyThrowSettings yet)")]
-    [SerializeField] private float defaultIntervalSeconds = 3f;
-
     private Rigidbody2D rb;
     private Animator animator;
 
     private float direction;
     private int facingDirection = 1;
     private float stateTimer;
+    private bool _hasSettings;
 
     public EnemyState currentState = EnemyState.NormalWalking;
 
@@ -100,24 +98,27 @@ public class EnemyMovementController : MonoBehaviour
         direction = 1;
         stateTimer = wanderTime;
 
-        // [CHANGED] Added: initialize default settings so it works even before LevelRunner pushes real values.
-        _settings = new ThrowSettings
-        {
-            intervalSeconds = Mathf.Max(0.05f, defaultIntervalSeconds),
-            speed = 0f,
-            chaosBurstChance = 0f,
-            chaosBurstCount = 1
-        };
     }
 
     private void Update()
     {
+        if (GameManager.Instance.State != GameState.Playing)
+            return;
+
         HandleAI();
         HandleAnimations();
         HandleDirection();
 
         // [CHANGED] Removed: original throwTimer/timeBetweenThrows logic from Update.
         // Throwing is now controlled by StartThrowing/StopThrowing (called by LevelRunner).
+    }
+
+    private void FixedUpdate()
+    {
+        if (GameManager.Instance.State != GameState.Playing)
+            return;
+
+        rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocity.y);
     }
 
     private void HandleAI()
@@ -154,11 +155,6 @@ public class EnemyMovementController : MonoBehaviour
         Vector2 rayOrigin = transform.position + new Vector3(direction * rayOffset, 0, 0);
         RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, floorDetectionDistance, groundLayer);
         return hit.collider == null;
-    }
-
-    private void FixedUpdate()
-    {
-        rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocity.y);
     }
 
     private void HandleAnimations()
@@ -207,9 +203,9 @@ public class EnemyMovementController : MonoBehaviour
         settings.intervalSeconds = Mathf.Max(0.05f, settings.intervalSeconds);
         settings.chaosBurstChance = Mathf.Clamp01(settings.chaosBurstChance);
         settings.chaosBurstCount = Mathf.Clamp(settings.chaosBurstCount, 1, 10);
-        print("here");
 
         _settings = settings;
+        _hasSettings = true;
     }
 
     /// <summary>
@@ -218,11 +214,12 @@ public class EnemyMovementController : MonoBehaviour
     /// </summary>
     public void StartThrowing()
     {
-        // [CHANGED] Removed _throwingEnabled; now we just ensure a loop coroutine exists.
+        if (!_hasSettings)
+            return;
+
         if (_throwLoopCo == null)
             _throwLoopCo = StartCoroutine(ThrowLoop());
 
-        // [CHANGED] Keep state consistent
         currentState = (_mode == LibrarianMode.Chaos) ? EnemyState.ChaosThrowing : EnemyState.NormalThrowing;
     }
 
