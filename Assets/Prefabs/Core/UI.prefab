@@ -1050,6 +1050,7 @@ GameObject:
   - component: {fileID: 983482072194584899}
   - component: {fileID: 7919528011556096887}
   - component: {fileID: 6929004228797387885}
+  - component: {fileID: 566048646259321715}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1176,6 +1177,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &566048646259321715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3356567831149092752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 360ba523b7df4af4c9f9832dcb4451a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIThemeTextSwapper
+  text: {fileID: 6929004228797387885}
+  normalMaterialPreset: {fileID: 2100000, guid: 678ba18a865e7c44c9be8220a20cd55a, type: 2}
+  chaosMaterialPreset: {fileID: 2100000, guid: 2e8d11ebc8591d449932782ad520bbd5, type: 2}
 --- !u!1 &4296554237998468932
 GameObject:
   m_ObjectHideFlags: 0

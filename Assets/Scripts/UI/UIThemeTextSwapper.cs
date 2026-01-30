@@ -1,0 +1,46 @@
+﻿using TMPro;
+using UnityEngine;
+
+
+public class UIThemeTextSwapper : MonoBehaviour
+{
+    [SerializeField] private TMP_Text text;
+
+    [Header("Theme Materials")] 
+    [SerializeField] private Material normalMaterialPreset;
+    [SerializeField] private Material chaosMaterialPreset;
+
+    void Start()
+    {
+        GameManager.OnStateChanged += ChangeTheme;
+    }
+
+    private void ChangeTheme(ChaosState state)
+    {
+        if (state == ChaosState.Normal)
+        {
+            text.fontSharedMaterial = normalMaterialPreset;
+            return;
+        }
+
+        if (state == ChaosState.Chaos)
+        {
+            text.fontSharedMaterial = chaosMaterialPreset;
+        }
+    }
+    
+#if UNITY_EDITOR
+
+    private bool isChaosDebug = false;
+    ChaosState debugState = ChaosState.Normal;
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            isChaosDebug = !isChaosDebug;
+            debugState = isChaosDebug ? ChaosState.Chaos : ChaosState.Normal;
+            ChangeTheme(debugState);
+        }
+    }
+#endif
+}
