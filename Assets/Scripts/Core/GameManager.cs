@@ -22,12 +22,18 @@ public class GameManager : MonoBehaviour
 
     public static event Action<ChaosState> OnStateChanged;
     public static event Action<GameState> OnGameStateChanged;
+<<<<<<< Updated upstream
     public static event Action OnBadHit;
     public static event Action OnGoodHit;
 
     public ChaosState CurrentChaosState => chaosSystem.CurrentChaosState;
     private ChaosState lastChaosState;
     
+=======
+    public static event Action<int> OnBadHit;
+    public static event Action<int> OnGoodHit;
+    private int score=1;
+>>>>>>> Stashed changes
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -110,10 +116,13 @@ public class GameManager : MonoBehaviour
 
     public void GoodHit()
     {
-        OnGoodHit?.Invoke();
+        score+=6;
+        OnGoodHit?.Invoke(score);
     }
     public void BadHit()
     {
-        OnBadHit?.Invoke();
+        score-=10;
+        OnBadHit?.Invoke(score);
+
     }
 }
