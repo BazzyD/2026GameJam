@@ -16,3 +16,5 @@ MonoBehaviour:
   maxSpawnTime: 4
   projectilePrefabs:
   - {fileID: 4818825821475232172, guid: b2f5b7c133b91a04eae091a35672e9a0, type: 3}
+  - {fileID: 4818825821475232172, guid: c3ea196a5ff3f8f4c934cde69294977c, type: 3}
+  - {fileID: 4818825821475232172, guid: 40f5afa2d8cb3e048b6cd0d3d68b2d98, type: 3}
