@@ -1116,33 +1116,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 358052912686428744, guid: 8a5604f690484ec4a9e8cb9e0f017235, type: 3}
-      propertyPath: m_FlipX
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 358052912686428744, guid: 8a5604f690484ec4a9e8cb9e0f017235, type: 3}
-      propertyPath: m_SortingOrder
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 358052912686428744, guid: 8a5604f690484ec4a9e8cb9e0f017235, type: 3}
-      propertyPath: m_SpriteSortPoint
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5052926632585488136, guid: 8a5604f690484ec4a9e8cb9e0f017235, type: 3}
-      propertyPath: m_BodyType
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5052926632585488136, guid: 8a5604f690484ec4a9e8cb9e0f017235, type: 3}
-      propertyPath: m_Constraints
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 7847164994679247114, guid: 8a5604f690484ec4a9e8cb9e0f017235, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13
       objectReference: {fileID: 0}
     - target: {fileID: 7847164994679247114, guid: 8a5604f690484ec4a9e8cb9e0f017235, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.2
+      value: 8.3
       objectReference: {fileID: 0}
     - target: {fileID: 7847164994679247114, guid: 8a5604f690484ec4a9e8cb9e0f017235, type: 3}
       propertyPath: m_LocalPosition.z

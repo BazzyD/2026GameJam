@@ -21,12 +21,8 @@ public class MovmentController : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         
         // Physics Cleanup
-        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation | RigidbodyConstraints2D.FreezePositionY;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
-        
-        // If this is a platformer, keep gravity at 1 or higher. 
-        // If it's a top-down view, set it to 0.
-        rb.gravityScale = 1f; 
     }
     private void Start()
     {
