@@ -96,9 +96,15 @@ public class GameManager : MonoBehaviour
     public void NewGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        SetState(GameState.InMenu);
-        chaosSystem.ForceStateChange(ChaosState.Normal);
-        UpdateChaosState();
+        SceneManager.sceneLoaded += Reload;
+
+        void Reload(Scene scene, LoadSceneMode loadSceneMode)
+        {
+            SceneManager.sceneLoaded -= Reload;
+            SetState(GameState.InMenu);
+            chaosSystem.ForceStateChange(ChaosState.Normal);
+            UpdateChaosState();
+        }
     }
     public void StartGame()
     {
