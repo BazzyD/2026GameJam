@@ -63,68 +63,16 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Assets/Scripts/Managers/SoundManager.cs</url>
-          <line>34</line>
-          <properties documentPath="C:\dev\2026GameJam\Assets\Scripts\Managers\SoundManager.cs" containingFunctionPresentation="Method 'StateChanged'">
-            <startOffsets>
-              <option value="1072" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1115" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="5" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Assets/Scripts/Managers/SoundManager.cs</url>
-          <line>59</line>
+          <line>54</line>
           <properties documentPath="C:\dev\2026GameJam\Assets\Scripts\Managers\SoundManager.cs" containingFunctionPresentation="Method 'OnGameStateChanged'">
             <startOffsets>
-              <option value="1840" />
+              <option value="1714" />
             </startOffsets>
             <endOffsets>
-              <option value="1878" />
+              <option value="1715" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="6" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Assets/Scripts/Managers/SoundManager.cs</url>
-          <line>51</line>
-          <properties documentPath="C:\dev\2026GameJam\Assets\Scripts\Managers\SoundManager.cs" containingFunctionPresentation="Method 'OnGameStateChanged'">
-            <startOffsets>
-              <option value="1522" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1546" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="7" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Assets/Scripts/Managers/SoundManager.cs</url>
-          <line>67</line>
-          <properties documentPath="C:\dev\2026GameJam\Assets\Scripts\Managers\SoundManager.cs" containingFunctionPresentation="Method 'OnGameStateChanged'">
-            <startOffsets>
-              <option value="2161" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2199" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="8" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Assets/Scripts/Managers/SoundManager.cs</url>
-          <line>100</line>
-          <properties documentPath="C:\dev\2026GameJam\Assets\Scripts\Managers\SoundManager.cs" containingFunctionPresentation="Method 'TransitionNormalToChaotic'">
-            <startOffsets>
-              <option value="3110" />
-            </startOffsets>
-            <endOffsets>
-              <option value="3126" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="9" />
+          <option name="timeStamp" value="14" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
