@@ -5,8 +5,6 @@ namespace Managers
 {
     public class SoundManager : MonoBehaviour
     {
-
-
         [Header("Menu Audio")] 
         [SerializeField] private AudioSource menusAudioSource;
         [SerializeField] private AudioClip mainMenuAudio;
@@ -20,11 +18,12 @@ namespace Managers
         [SerializeField] private float normalFadeoutDuration;
         [SerializeField] private float transitionDelayLength;
 
-
+        private GameState lastGameState = GameState.InMenu;
         private void Awake()
         {
             SubscribeToModeEvents();
         }
+        
         private void OnDisable()
         {
             GameManager.OnStateChanged -= StateChanged;
@@ -49,10 +48,14 @@ namespace Managers
             {
                 case GameState.Playing:
                 {
-                    menusAudioSource.Stop();
-                    backgroundNormalMusicSource.Play();
-                    backgroundChaoticMusicSource.Play();
+                    PlayMusicOnStateChange();
+                    break;
+                }
+                case GameState.Paused:
+                {
+                    backgroundNormalMusicSource.Pause();
                     backgroundChaoticMusicSource.Pause();
+                    transitionAudioSource.Pause();
                     break;
                 }
                 case GameState.InMenu:
@@ -72,11 +75,39 @@ namespace Managers
                     break;
                 }
             }
+            lastGameState = newState;
         }
 
-        private void StartGameplayAudio()
+        private void PlayMusicOnStateChange()
         {
-            
+            if (lastGameState == GameState.InMenu || lastGameState == GameState.GameOver)
+            {
+                menusAudioSource.Stop();
+                backgroundNormalMusicSource.Play();
+                backgroundChaoticMusicSource.Play();
+                backgroundChaoticMusicSource.Pause();
+                return;
+            }
+
+            switch (GameManager.Instance.CurrentChaosState)
+            {
+                case ChaosState.Normal:
+                {
+                    backgroundNormalMusicSource.UnPause();
+                    break;
+                }
+                case ChaosState.NormalToChaos:
+                {
+                    backgroundNormalMusicSource.UnPause();
+                    transitionAudioSource.UnPause();
+                    break;
+                }
+                case ChaosState.Chaos:
+                {
+                    backgroundChaoticMusicSource.UnPause();
+                    break;
+                }
+            }
         }
         private void SubscribeToModeEvents()
         {
@@ -102,12 +133,16 @@ namespace Managers
             transitionAudioSource.Play();
             while (timer <= transitionDelayLength)
             {
-                if (timer < normalFadeoutDuration)
+                if (lastGameState == GameState.Playing)
                 {
-                    backgroundNormalMusicSource.volume = Mathf.Lerp(1, 0, timer / normalFadeoutDuration);
+                    if (timer < normalFadeoutDuration)
+                    {
+                        backgroundNormalMusicSource.volume = Mathf.Lerp(1, 0, timer / normalFadeoutDuration);
+                    }
+                    timer += Time.deltaTime;
                 }
+                
                 yield return null;
-                timer += Time.deltaTime;
             }
             backgroundNormalMusicSource.Pause();
             backgroundChaoticMusicSource.UnPause();
