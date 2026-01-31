@@ -761,54 +761,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2603819104026936995, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_fontColor.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2603819104026936995, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_fontColor.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2603819104026936995, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_fontColor.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2603819104026936995, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4294967295
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633432380474227733, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -716
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633432380474227733, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 421
-      objectReference: {fileID: 0}
-    - target: {fileID: 5976788807711225685, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5976788807711225685, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6551693231849880788, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 390.1497
-      objectReference: {fileID: 0}
-    - target: {fileID: 6551693231849880788, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 191.556
-      objectReference: {fileID: 0}
-    - target: {fileID: 6551693231849880788, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6551693231849880788, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7727376279873268722, guid: fef875d472f6b1942bb779f3c61c0332, type: 3}
       propertyPath: m_Name
       value: UI
