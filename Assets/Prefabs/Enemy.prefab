@@ -137,9 +137,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpawner
   chaosAbsoluteMinSpawnRate: 0.1
-  chaosSpawnRateIncrease: 0.05
+  chaosSpawnRateIncrease: 0.2
   chaosSpawnSettings: {fileID: 11400000, guid: 579a01b0c3f9a6e49badb5fba7cf9555, type: 2}
   normalSpawnSettings: {fileID: 11400000, guid: 295e9ec06e4e2714780073d161d4661d, type: 2}
+  OnSpawnProjectile:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!95 &5508774938746019613
 Animator:
   serializedVersion: 7
