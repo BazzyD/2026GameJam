@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b9e9b400084436a43bdc017954eb2b94
+timeCreated: 1433159471
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 38363
+  packageName: 2D Fire effects
+  packageVersion: 1.0
+  assetPath: Assets/2D Fire/Animations/Fire-10.anim
+  uploadId: 66352

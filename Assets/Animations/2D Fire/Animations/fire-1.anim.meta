@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 5ffd430bc65e23d4e9538e54bae1995f
+timeCreated: 1433153853
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 38363
+  packageName: 2D Fire effects
+  packageVersion: 1.0
+  assetPath: Assets/2D Fire/Animations/fire-1.anim
+  uploadId: 66352

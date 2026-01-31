@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d9638e62c8834c24fab4192764c6b90c
+timeCreated: 1433234358
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 38363
+  packageName: 2D Fire effects
+  packageVersion: 1.0
+  assetPath: Assets/2D Fire/Prefabs/Fire-1.prefab
+  uploadId: 66352

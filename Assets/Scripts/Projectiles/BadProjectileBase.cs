@@ -2,6 +2,7 @@ using UnityEngine;
 
 public abstract class BadProjectileBase : ProjectileBase
 {
+    [SerializeField] private GameObject impactEffectPrefab;
     protected override void Impact(GameObject player)
     {
         // Hurt the player logic
@@ -9,6 +10,8 @@ public abstract class BadProjectileBase : ProjectileBase
         if (controller != null)
         {
             GameManager.Instance.BadHit();
+            if (impactEffectPrefab != null)
+                Instantiate(impactEffectPrefab, transform.position, Quaternion.identity);
         }
     }
 }

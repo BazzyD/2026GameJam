@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f39aab9f55d70b044b7bafa0c6a660f9
+timeCreated: 1433154061
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 38363
+  packageName: 2D Fire effects
+  packageVersion: 1.0
+  assetPath: Assets/2D Fire/Animations/fire-1_1.controller
+  uploadId: 66352
