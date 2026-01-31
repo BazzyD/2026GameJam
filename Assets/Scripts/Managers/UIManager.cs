@@ -1,11 +1,11 @@
 using UnityEngine;
 using TMPro;
+using System.Runtime.Serialization;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
     
-    //public PlayerHealthBarBehaviour playerHealthBar;
     public GameObject menuUI;
     public GameObject hudUI;
     public GameObject pauseUI;
@@ -112,12 +112,23 @@ public class UIManager : MonoBehaviour
         HideAll();
         hudUI.SetActive(true);
     }
+    [SerializeField] private  TextMeshProUGUI currentTimeText;
+    [SerializeField] private  TextMeshProUGUI currentScoreText;
+    [SerializeField] private  TextMeshProUGUI bestTimeText;
+    [SerializeField] private  TextMeshProUGUI bestScoreText;
+
     public void ShowGameOver() {
+        GameplayStats oldStats = GameManager.Instance.GetCurrentGameplayStats();
+        float elapsed = oldStats.elapsedTimeSeconds;   
+        GameManager.Instance.GameOver();
         GameplayStats stats = GameManager.Instance.GetCurrentGameplayStats();
+        bestTimeText.text = "Best Time: " + stats.bestSurvivalTimeSeconds;
+        bestScoreText.text = "Best Score: " + stats.bestRunMaxScore;
+        currentTimeText.text = "Your Time: " + elapsed.ToString("0.00") + "s";
+        currentScoreText.text = "Your Score: " + stats.maxScoreThisRun;
+
         HideAll();
         gameOverUI.SetActive(true);
-        
-        GameManager.Instance.GameOver();
     }
 
     public void ShowPauseMenu()
