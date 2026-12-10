@@ -27,3 +27,6 @@ The game tracks survival time and best-run stats. Its source includes Normal, tr
 BazzyD contributions to player movement, projectile integration, player hurt/death feedback, score and end-run UI, and menu/title polish.
 TheManlyFairy contributions to projectile, mode, audio, transition, and pause systems
 Skidskad contributions to chaos/environment, stats, menu, and restart systems.
+## Art credit
+
+Graphics and art by Yotam Chen ([GitHub](https://github.com/yotam103-lab) · [LinkedIn](https://www.linkedin.com/in/yotam-chen-489302247/)).
